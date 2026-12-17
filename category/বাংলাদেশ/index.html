@@ -78,20 +78,10 @@ nav a:hover,nav a.active{background:var(--red-dark);color:#fff;border-bottom-col
 .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .play i{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
 .vid h3{color:#fff;font-size:1rem;line-height:1.55;margin:8px 0}
-.ad-slot{position:relative;text-align:center;margin:0 auto;max-width:100%;min-height:1px;overflow:hidden}
-/* Unfilled slots take NO visible space: clipped to 1px until a real
-   creative is detected (slotFilled), then .filled expands. The ad
-   iframe inside keeps its own 300x250/320x50 viewport and loads
-   normally; only the page layout gap is removed. (17 Dec browser
-   check: blank 250px gaps were still visible while loading/unfilled.) */
-.ad-slot:not(.filled){height:1px!important;min-height:1px!important;margin-top:0!important;margin-bottom:0!important;overflow:hidden}
-#popup .ad-slot:not(.filled){height:auto!important}
-.ad-slot.filled{height:auto;margin:14px auto;overflow:visible}
-.ad-tag{display:none;position:absolute;top:0;left:0;background:rgba(0,0,0,.65);color:#fff;font-size:.68rem;padding:2px 7px;z-index:3;border-radius:0 0 4px 0}
-.ad-slot.filled .ad-tag{display:block}
+.ad-slot{position:relative;text-align:center;margin:14px auto;max-width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;background:#f7f7f7;border-radius:6px;overflow:visible}
+.ad-tag{display:block;position:absolute;top:0;left:0;background:rgba(0,0,0,.65);color:#fff;font-size:.68rem;padding:2px 7px;z-index:3;border-radius:0 0 4px 0}
 .ad-slot iframe,.ad-slot ins,.ad-slot img{max-width:100%!important}
-.ad-slot.ad-large{width:min(300px,100%)}
-.ad-slot.ad-large.filled{min-height:250px;display:flex;align-items:center;justify-content:center;margin:18px auto;background:#f7f7f7;border-radius:6px}
+.ad-slot.ad-large{width:min(300px,100%);min-height:250px;margin:18px auto}
 .ad-slot.ad-large>div{width:100%}
 .ad-slot.in-body{clear:both}
 .art-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:34px;padding:24px 0}
@@ -114,7 +104,7 @@ footer .fnav{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}
 footer .fnav a{color:#ddd;font-weight:600}
 #popup{touch-action:pan-y;position:fixed;bottom:96px;width:min(300px,78vw);height:min(250px,65vw);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.4);z-index:999;display:none;overflow:hidden;background:#fff;color:#fff}
 #popup .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:15px;cursor:pointer;z-index:10}
-#popup .ad-slot{position:absolute;inset:0;margin:0;min-height:0;height:auto;touch-action:pan-y}
+#popup .ad-slot{position:absolute;inset:0;margin:0;min-height:0;height:auto;touch-action:pan-y;background:#fff}
 #popup .ad-slot.filled{margin:0;background:#fff;display:flex;align-items:center;justify-content:center}
 #popup .ad-slot iframe{width:100%;height:100%;border:0}
 .ad-frame{border:0;display:block;margin:0 auto;max-width:100%;background:transparent}
@@ -174,7 +164,6 @@ nav .more .drop a:hover{background:var(--soft);color:var(--red-dark)}
 .font-ctl button{border:1px solid var(--line);background:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-family:inherit;font-weight:700}
 .font-ctl button:hover{background:var(--red);color:#fff}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:#16181d;color:#fff;padding:11px 20px;border-radius:24px;font-weight:700;z-index:1000;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.35)}#toast.show{opacity:1;transform:translate(-50%,0)}
-.ad-slot.ad-empty{display:none!important}
 .sr-item img{background:var(--soft)}
 .reel-card img{width:200px;height:320px;object-fit:cover;border-radius:10px;display:block;background:#222}
 .strip{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
@@ -262,7 +251,7 @@ function pumpAds(){if(adBusy||!adQueue.length)return;adBusy=true;var slot=adQueu
  f.style.width=(large?300:320)+'px';f.style.height=(large?250:50)+'px';
  f.srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;font-family:sans-serif}img,iframe,ins{max-width:100%!important}</style></head><body>'+code+'</body></html>';
  slot.appendChild(f);watchSlot(slot);
- setTimeout(function(){adBusy=false;pumpAds();},700);}
+ setTimeout(function(){adBusy=false;pumpAds();},250);}
 function queueAd(slot){if(!slot||slot.dataset.adLoaded)return;slot.dataset.adLoaded='1';
  adQueue.push(slot);pumpAds();}
 function slotFilled(s){var f=s.querySelector('iframe.ad-frame');if(!f)return false;
@@ -273,10 +262,10 @@ function slotFilled(s){var f=s.querySelector('iframe.ad-frame');if(!f)return fal
   // .filled so they never collapsed (17 Dec browser check).
   var imgs=d.body.querySelectorAll('img');
   for(var i=0;i<imgs.length;i++){var r=imgs[i].getBoundingClientRect();
-   if(imgs[i].naturalWidth>20&&r.width>40&&r.height>20)return true;}
+   if(imgs[i].naturalWidth>0&&r.width>20&&r.height>10)return true;}
   var links=d.body.querySelectorAll('a[href]');
   for(var j=0;j<links.length;j++){var lr=links[j].getBoundingClientRect();
-   if((links[j].innerText||'').trim().length>=18&&lr.width>40&&lr.height>16)return true;}
+   if(((links[j].innerText||'').trim().length>=8||links[j].querySelector('img'))&&lr.width>20&&lr.height>10)return true;}
   var vids=d.body.querySelectorAll('video');
   for(var k=0;k<vids.length;k++){var vr=vids[k].getBoundingClientRect();
    if(vr.width>40&&vr.height>20)return true;}
@@ -289,15 +278,13 @@ function slotFilled(s){var f=s.querySelector('iframe.ad-frame');if(!f)return fal
     if(fr.width>=300&&fr.height>=40&&fr.height<=70)return true;}}
   return false;}catch(e){return false;}}
 function watchSlot(s){var tries=0;
- (function check(){if(slotFilled(s)){s.classList.add('filled');s.classList.remove('ad-empty');return;}
-  if(++tries<20){setTimeout(check,500);return;}
-  // Unfilled after ~10s: collapse so no blank gap is left (popup excluded:
-  // it stays hidden and retries on its own cycle).
-  if(!s.closest('#popup')){s.classList.add('ad-empty');
-   var f=s.querySelector('iframe.ad-frame');if(f)f.remove();}})();}
+ (function check(){if(slotFilled(s)){s.classList.add('filled');return;}
+  // NEVER collapse/remove: visible slot stays so Adsterra can fill late
+  // (Adnan 17 Dec 19:10 — collapse fix made all ads disappear).
+  if(++tries<240)setTimeout(check,500);})();}
 function initAds(){var slots=[].slice.call(document.querySelectorAll('.ad-slot'));
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
-   if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'300px 0px'});
+   if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'600px 0px'});
   slots.forEach(function(s){if(!s.closest('#popup'))io.observe(s);});}
  else slots.forEach(function(s){if(!s.closest('#popup'))queueAd(s);});
  // popup ad loads first, ahead of the show timer
