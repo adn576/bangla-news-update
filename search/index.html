@@ -103,6 +103,7 @@ footer nav2{display:block}
 footer .fnav{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}
 footer .fnav a{color:#ddd;font-weight:600}
 #popup{touch-action:pan-y;position:fixed;bottom:96px;width:min(300px,78vw);height:min(250px,65vw);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.4);z-index:999;display:none;overflow:hidden;background:#fff;color:#fff}
+#popup.show{display:block}
 #popup .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:15px;cursor:pointer;z-index:10}
 #popup .ad-slot{position:absolute;inset:0;margin:0;min-height:0;height:auto;touch-action:pan-y;background:#fff}
 #popup .ad-slot.filled{margin:0;background:#fff;display:flex;align-items:center;justify-content:center}
@@ -272,28 +273,33 @@ afterLoad(initAds,500);
 // (InnerHTML template cloning could leave it inert; Adnan wants the gift
 // popup kept — 17 Dec.) Adsterra may still frequency-cap how often the
 // gift actually appears for a given visitor.
-afterLoad(function(){if(window.__bnuSocial)return;window.__bnuSocial=1;
+(function(){if(window.__bnuSocial)return;window.__bnuSocial=1; // gift immediate on entry (Adnan 17 Dec 19:23)
  var t=document.querySelector('template.social-tpl');if(!t)return;
  var holder=document.createElement('div');holder.innerHTML=t.innerHTML;t.remove();
  [].slice.call(holder.querySelectorAll('script')).forEach(function(o){
   var sc=document.createElement('script');
   for(var j=0;j<o.attributes.length;j++)sc.setAttribute(o.attributes[j].name,o.attributes[j].value);
-  sc.async=true;sc.textContent=o.textContent;document.body.appendChild(sc);});},1200);
+  sc.async=true;sc.textContent=o.textContent;document.body.appendChild(sc);});})();
 // tabs
 document.querySelectorAll('.tabs').forEach(function(t){t.querySelectorAll('button').forEach(function(b){b.onclick=function(){
  t.querySelectorAll('button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');
  var box=t.parentElement;box.querySelectorAll('ol').forEach(o=>o.style.display=o.dataset.tab===b.dataset.tab?'block':'none');};});});
-// popup: starts after load; 12s show, 10s gap, alternate sides, instant X, no bars
-afterLoad(function(){var side='right';try{side=localStorage.getItem('bnu-side')==='left'?'right':'left';localStorage.setItem('bnu-side',side);}catch(e){}
+// popup immediate on entry (Adnan 17 Dec 19:23: both popups must
+// appear immediately). Big popup shows at once (visible box lets the
+// native ad fill — hidden display:none box never filled/detected),
+// stays 12s after fill, 10s gap, alternate sides, instant X, no bars,
+// no house/promo card. If no fill in 15s visible, hide + retry.
+(function(){var side='right';try{side=localStorage.getItem('bnu-side')==='left'?'right':'left';localStorage.setItem('bnu-side',side);}catch(e){}
 var p=document.getElementById('popup');if(!p)return;var timer=null;
 function show(){var slot=p.querySelector('.ad-slot');queueAd(slot);
- // Big ad only: never show an empty box or any house/promo card.
- // If Adsterra has not filled yet, stay hidden and retry next cycle.
- if(!slot.classList.contains('filled')&&!slotFilled(slot)){clearTimeout(timer);timer=setTimeout(show,10000);return;}
- slot.classList.add('filled');
- p.style.left=side==='left'?'14px':'auto';p.style.right=side==='right'?'14px':'auto';p.style.display='block';clearTimeout(timer);timer=setTimeout(hide,12000);}
-function hide(){if(p.style.display==='none')return;p.style.display='none';side=side==='left'?'right':'left';clearTimeout(timer);timer=setTimeout(show,10000);}
-p.querySelector('.x').onclick=hide;timer=setTimeout(show,6000);},0);
+ p.style.left=side==='left'?'14px':'auto';p.style.right=side==='right'?'14px':'auto';
+ p.classList.add('show');clearTimeout(timer);
+ var n=0;(function watch(){if(!p.classList.contains('show'))return;
+  if(slot.classList.contains('filled')||slotFilled(slot)){slot.classList.add('filled');timer=setTimeout(hide,12000);return;}
+  if(++n<15){timer=setTimeout(watch,1000);return;}
+  hide();})();}
+function hide(){if(!p.classList.contains('show'))return;p.classList.remove('show');side=side==='left'?'right':'left';clearTimeout(timer);timer=setTimeout(show,10000);}
+p.querySelector('.x').onclick=hide;show();})();
 
 // --- Search (Adnan 17 Dec: Somoy-style search bar) ---
 // Lazy: index fetched only when search first opened/used, so page load
