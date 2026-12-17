@@ -104,7 +104,8 @@ footer .fnav a{color:#ddd;font-weight:600}
 #popup .promo b{font-family:'Noto Serif Bengali',serif;font-size:1.25rem}
 #popup .promo span{font-size:.85rem;opacity:.92}
 #popup .ad-slot{position:absolute;inset:0;margin:0;min-height:0;height:auto;touch-action:pan-y;pointer-events:none}
-#popup .ad-slot.filled{margin:0;background:#fff;pointer-events:auto}
+#popup .ad-slot.filled{margin:0;background:transparent;pointer-events:auto;display:flex;align-items:center;justify-content:center}
+#popup .ad-slot iframe{max-width:100%}
 @media(max-width:1020px){.hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.rail-col{grid-column:1/-1}.cards,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.art-grid{grid-template-columns:1fr}.rail-sticky{position:static}}
 @media(max-width:640px){.masthead{flex-direction:column;align-items:flex-start;gap:10px}.logo{font-size:1.55rem}.logo-row img{height:48px;width:48px}.hero{grid-template-columns:1fr}.lead h1{font-size:1.55rem}.art h1{font-size:1.6rem}
 .cards{grid-template-columns:1fr}.card{display:flex;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}.card .ph{width:128px;height:86px;aspect-ratio:auto;flex:none}.card p{display:none}.card .ph-logo{font-size:1.2rem}
