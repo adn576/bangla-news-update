@@ -155,12 +155,16 @@ nav .in{flex:1 1 auto;min-width:0}
 nav .more{position:relative}
 nav .more summary{color:#fff;padding:10px 14px;font-weight:600;font-size:1rem;white-space:nowrap;cursor:pointer;list-style:none}
 nav .more summary::-webkit-details-marker{display:none}
-nav .more .drop{position:absolute;top:100%;right:0;background:#fff;min-width:190px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:60;border-radius:0 0 8px 8px;overflow:hidden}
+nav .more .drop{position:fixed;top:48px;right:12px;background:#fff;min-width:190px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:60;border-radius:0 0 8px 8px;overflow:hidden}
 nav .more .drop a{display:block;color:var(--ink);border-bottom:1px solid var(--line)}
 nav .more .drop a:hover{background:var(--soft);color:var(--red-dark)}
 .font-ctl{display:inline-flex;align-items:center;gap:4px;margin-left:8px}
 .font-ctl button{border:1px solid var(--line);background:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-family:inherit;font-weight:700}
 .font-ctl button:hover{background:var(--red);color:#fff}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:#16181d;color:#fff;padding:11px 20px;border-radius:24px;font-weight:700;z-index:1000;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.35)}#toast.show{opacity:1;transform:translate(-50%,0)}
+.ad-slot.ad-empty{display:none!important}
+.sr-item img{background:var(--soft)}
+.reel-card img{width:200px;height:320px;object-fit:cover;border-radius:10px;display:block;background:#222}
 .strip{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .reel-card{flex:0 0 200px}.reel-card video{width:200px;height:320px;object-fit:cover;border-radius:10px;background:#000;display:block}
@@ -184,7 +188,7 @@ footer .flinks a:hover{color:#fff}
 <main class="wrap" id="main"><a class="back" href="/bangla-news-update/">← হোমপেজে ফিরুন</a><div class="art-grid"><article class="art">
 <div class="cat">বাংলাদেশ</div><h1>‘ওটিপি আসছে না’ — এনআইডি সংশোধন সেবা বন্ধ, ভোগান্তিতে মানুষ</h1><p class="standfirst">ওয়ান টাইম পাসওয়ার্ড (ওটিপি) জটিলতায় জাতীয় পরিচয়পত্র সংশোধন কার্যক্রম বন্ধ রয়েছে বলে জানিয়েছে নির্বাচন কমিশন। সকাল থেকে নির্বাচন ভবনে অপেক্ষা করেছেন সেবাগ্রহীতারা।</p>
 <div class="byline"><span class="meta">Bangla News Update ডেস্ক · ১৭ ডিসেম্বর, ২০২৬ এ ৭:০১ PM<span class="font-ctl" role="group" aria-label="অক্ষরের আকার"><button type="button" data-font="down" aria-label="অক্ষর ছোট করুন">−</button><button type="button" data-font="reset" aria-label="অক্ষরের আকার স্বাভাবিক">অ</button><button type="button" data-font="up" aria-label="অক্ষর বড় করুন">+</button></span></span>
-<span class="share"><a href="https://www.facebook.com/sharer/sharer.php?u=" onclick="this.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href)" target="_blank" rel="noopener">ফেসবুক</a><a href="https://wa.me/?text=" onclick="this.href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href)" target="_blank" rel="noopener">WhatsApp</a><a href="#" onclick="location.href='fb-messenger://share/?link='+encodeURIComponent(location.href);return false">Messenger</a><a href="https://twitter.com/intent/tweet?text=" onclick="this.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(document.title)+'&url='+encodeURIComponent(location.href)" target="_blank" rel="noopener">X</a><a href="#" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);return false">লিংক কপি</a></span></div>
+<span class="share"><a href="https://www.facebook.com/sharer/sharer.php?u=" onclick="this.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href)" target="_blank" rel="noopener">ফেসবুক</a><a href="https://wa.me/?text=" onclick="this.href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href)" target="_blank" rel="noopener">WhatsApp</a><a href="#" onclick="location.href='fb-messenger://share/?link='+encodeURIComponent(location.href);return false">Messenger</a><a href="https://twitter.com/intent/tweet?text=" onclick="this.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(document.title)+'&url='+encodeURIComponent(location.href)" target="_blank" rel="noopener">X</a><a href="#" class="copy-link" onclick="return bnuCopyLink(event)">লিংক কপি</a></span></div>
 <img class="ph " src="/bangla-news-update/images/nid-otp-service-closed.jpg" alt="‘ওটিপি আসছে না’ — এনআইডি সংশোধন সেবা বন্ধ, ভোগান্তিতে মানুষ" loading="eager" fetchpriority="high" decoding="async"><div class="caption">‘ওটিপি আসছে না’ — এনআইডি সংশোধন সেবা বন্ধ, ভোগান্তিতে মানুষ — ছবি: সংগৃহীত</div>
 <div class="ad-slot ad-large pre-body" data-ad-slot="large" data-ad-size="300x250"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e631d807c2e4256f81a3611184c3353e"></script><div id="container-e631d807c2e4256f81a3611184c3353e"></div></template></div><div class="body"><p>ওয়ান টাইম পাসওয়ার্ড (ওটিপি) জটিলতায় জাতীয় পরিচয়পত্র (এনআইডি) সংশোধন কার্যক্রম বন্ধ রয়েছে বলে জানিয়েছে </p><div class="ad-slot ad-large in-body" data-ad-slot="large" data-ad-size="300x250"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e631d807c2e4256f81a3611184c3353e"></script><div id="container-e631d807c2e4256f81a3611184c3353e"></div></template></div><p>নির্বাচন কমিশন (ইসি)। বৃহস্পতিবার (১৭ ডিসেম্বর) ইসির এনআইডি অনুবিভাগের কর্মকর্তারা বিষয়টি নিশ্চিত করেছেন। </p><div class="ad-slot ad-large in-body" data-ad-slot="large" data-ad-size="300x250"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e631d807c2e4256f81a3611184c3353e"></script><div id="container-e631d807c2e4256f81a3611184c3353e"></div></template></div><p>নির্বাচন ভবনের অষ্টম তলায় সকাল থেকে সেবাগ্রহীতারা অপেক্ষা করছিলেন। মাদারীপুর থেকে আসা আব্দুল হামিদ বলেন, সকাল থেকে বসে আছেন; </p><div class="ad-slot ad-large in-body" data-ad-slot="large" data-ad-size="300x250"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e631d807c2e4256f81a3611184c3353e"></script><div id="container-e631d807c2e4256f81a3611184c3353e"></div></template></div><p>কর্মকর্তারা বলছেন ইন্টারনেট নেই, অপেক্ষা করতে হবে। কুমিল্লা থেকে আসা কালাম বেপারীও দুপুর পর্যন্ত সমাধান না হওয়ার কথা জানান। </p><div class="ad-slot ad-large in-body" data-ad-slot="large" data-ad-size="300x250"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e631d807c2e4256f81a3611184c3353e"></script><div id="container-e631d807c2e4256f81a3611184c3353e"></div></template></div><p>এনআইডি অনুবিভাগের কর্মকর্তারা জানান, ইন্টারনেট জটিলতায় ওটিপি আসছে না, ফলে তারা এনআইডি সার্ভারে প্রবেশ করতে পারছেন না এবং নাগরিকদের সেবা দেওয়া সম্ভব হচ্ছে না। </p><div class="ad-slot ad-large in-body" data-ad-slot="large" data-ad-size="300x250"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e631d807c2e4256f81a3611184c3353e"></script><div id="container-e631d807c2e4256f81a3611184c3353e"></div></template></div><p>তবে নাগরিকদের আবেদনের সার্ভারটি সচল রয়েছে; আবেদন করা গেলেও কর্মকর্তারা কোনো কাজ করতে পারছেন না। </p><p>এনআইডি অনুবিভাগের সিস্টেম ম্যানেজার মুহাম্মদ আশরাফ হোসেন বলেন, </p><div class="ad-slot ad-large in-body" data-ad-slot="large" data-ad-size="300x250"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e631d807c2e4256f81a3611184c3353e"></script><div id="container-e631d807c2e4256f81a3611184c3353e"></div></template></div><p>ওটিপি জটিলতায় কর্মকর্তারা সার্ভারে প্রবেশ করতে পারছেন না, এতে সেবা প্রদানে সাময়িক অসুবিধা হচ্ছে। দ্রুতই সমাধান হয়ে যাবে বলে আশ্বাস দিয়েছেন তিনি। </p></div><div class="ad-slot ad-large post-body" data-ad-slot="large" data-ad-size="300x250"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e631d807c2e4256f81a3611184c3353e"></script><div id="container-e631d807c2e4256f81a3611184c3353e"></div></template></div>
 <p class="meta">সূত্র: নির্বাচন কমিশনের কর্মকর্তাদের বক্তব্য ও ঢাকা মেইলের প্রতিবেদন অবলম্বনে</p>
@@ -203,6 +207,7 @@ footer .flinks a:hover{color:#fff}
 <div><h3>বিভাগ</h3><div class="flinks"><a href="/bangla-news-update/category/%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%B6%E0%A7%87%E0%A6%B7/">সর্বশেষ</a><a href="/bangla-news-update/category/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6/">বাংলাদেশ</a><a href="/bangla-news-update/category/%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF/">রাজনীতি</a><a href="/bangla-news-update/category/%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A6%95/">আন্তর্জাতিক</a><a href="/bangla-news-update/category/%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A5-%E0%A6%AC%E0%A6%BE%E0%A6%A3%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%AF/">অর্থ-বাণিজ্য</a><a href="/bangla-news-update/category/%E0%A6%AC%E0%A6%BF%E0%A6%A8%E0%A7%8B%E0%A6%A6%E0%A6%A8/">বিনোদন</a><a href="/bangla-news-update/category/%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE/">খেলা</a><a href="/bangla-news-update/category/%E0%A6%A7%E0%A6%B0%E0%A7%8D%E0%A6%AE/">ধর্ম</a><a href="/bangla-news-update/category/%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%AB%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%87%E0%A6%B2/">লাইফস্টাইল</a><a href="/bangla-news-update/category/%E0%A6%B6%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE/">শিক্ষা</a><a href="/bangla-news-update/video/">ভিডিও</a></div></div>
 <div><h3>Bangla News Update</h3><div class="flinks"><a href="/bangla-news-update/about/">আমাদের সম্পর্কে</a><a href="/bangla-news-update/privacy/">গোপনীয়তা নীতি</a><a href="/bangla-news-update/contact/">যোগাযোগ</a><a href="/bangla-news-update/search/">খবর খুঁজুন</a><a href="https://www.facebook.com/bnu.banglanewsupdate" target="_blank" rel="noopener noreferrer">ফেসবুক পেজ</a></div></div></div>
 <div style="margin-top:26px">© ২০২৬ Bangla News Update · সম্পাদক: আদনান হাসান</div></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="popup" role="dialog" aria-label="বিজ্ঞাপন"><button class="x" aria-label="বন্ধ করুন">✕</button><div class="ad-slot  " data-ad-slot="popup"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e631d807c2e4256f81a3611184c3353e"></script><div id="container-e631d807c2e4256f81a3611184c3353e"></div></template></div></div>
 <template class="social-tpl"><script data-cfasync="false" src="https://bauval.org/14/19285431a425ce810ac34273c8e342a9"></script></template><script>
 // Ads/popup start ONLY after window load, so ad scripts can never
@@ -243,8 +248,12 @@ function slotFilled(s){var f=s.querySelector('iframe.ad-frame');if(!f)return fal
    if(r.width>40&&r.height>20)return true;}
   return d.body.innerText.trim().length>12;}catch(e){return false;}}
 function watchSlot(s){var tries=0;
- (function check(){if(slotFilled(s)){s.classList.add('filled');return;}
-  if(++tries<40)setTimeout(check,500);})();}
+ (function check(){if(slotFilled(s)){s.classList.add('filled');s.classList.remove('ad-empty');return;}
+  if(++tries<20){setTimeout(check,500);return;}
+  // Unfilled after ~10s: collapse so no blank gap is left (popup excluded:
+  // it stays hidden and retries on its own cycle).
+  if(!s.closest('#popup')){s.classList.add('ad-empty');
+   var f=s.querySelector('iframe.ad-frame');if(f)f.remove();}})();}
 function initAds(){var slots=[].slice.call(document.querySelectorAll('.ad-slot'));
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
    if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'300px 0px'});
@@ -316,7 +325,7 @@ function bnuRender(box,meta,results,q){
  results.slice(0,30).forEach(function(a){
   var item=document.createElement('a');item.className='sr-item';
   item.href=BNU_BASE+'/news/'+a.id+'/';
-  if(a.image){var img=document.createElement('img');img.loading='lazy';img.alt='';
+  if(a.image){var img=document.createElement('img');img.loading='eager';img.decoding='async';img.width=104;img.height=70;img.alt='';img.onerror=function(){this.onerror=null;this.src=BNU_BASE+'/logo.png';};
    img.src=a.image.indexOf('/')===0&&a.image.indexOf(BNU_BASE+'/')!==0?BNU_BASE+a.image:a.image;
    item.appendChild(img);}
   var div=document.createElement('div');
@@ -370,4 +379,30 @@ function bnuRender(box,meta,results,q){
   var v=b.dataset.font;
   size=v==='reset'?1.09:Math.min(1.45,Math.max(.9,size+(v==='up'?.08:-.08)));
   apply();};});})();
+// আরও dropdown: position:fixed (nav strip clips absolute children with
+// overflow-x:auto) — place it under the summary, close on outside click.
+(function(){var d=document.querySelector('nav .more');if(!d)return;
+ var drop=d.querySelector('.drop'),sum=d.querySelector('summary');
+ function place(){var r=sum.getBoundingClientRect();
+  drop.style.top=(r.bottom+2)+'px';
+  drop.style.right=Math.max(8,window.innerWidth-r.right)+'px';}
+ d.addEventListener('toggle',function(){if(d.open)place();});
+ window.addEventListener('resize',function(){if(d.open)place();});
+ document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')d.open=false;});})();
+// Copy-link with visible toast confirmation (+ fallback for old browsers)
+function bnuToast(msg){var t=document.getElementById('toast');
+ if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t);}
+ t.textContent=msg;t.classList.add('show');
+ clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},2200);}
+function bnuCopyLink(e){if(e)e.preventDefault();
+ var done=function(){bnuToast('লিংক কপি হয়েছে ✓');};
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(location.href).then(done,function(){fallback();});}
+ else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=location.href;
+  ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+  ta.select();try{document.execCommand('copy');done();}
+  catch(err){bnuToast('লিংক কপি করা যায়নি');}ta.remove();}
+ return false;}
 </script></body></html>
