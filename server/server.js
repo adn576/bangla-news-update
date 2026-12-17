@@ -16,7 +16,7 @@ const adSlot = (kind='inArticle', cls='') => { const cfg=adsCfg(); let code=cfg[
   return `<div class="ad-slot ${cls}" data-ad-slot="${kind}"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl">${code}</template></div>`; };
 // photo panel: article image if present else designed gradient panel with category
 const hues={'বাংলাদেশ':['#0b6e4f','#083b2a'],'রাজনীতি':['#7a1020','#3d0810'],'আন্তর্জাতিক':['#144a7a','#0a2742'],'অর্থ-বাণিজ্য':['#8a5a00','#4a2f00'],'বিনোদন':['#6a1b7a','#380d42'],'খেলা':['#0d6e2e','#064018']};
-const thumb=(a,cls='')=>{ if(a.image) return `<img class="ph ${cls}" src="${esc(a.image)}" alt="${esc(a.headline)}" loading="lazy">`;
+const thumb=(a,cls='')=>{ if(a.image) return `<img class="ph ${cls}" src="${esc(a.image)}" alt="${esc(a.headline)}" loading="lazy" decoding="async">`;
  const [c1,c2]=hues[a.category]||['#d92323','#7a0d12'];
  return `<div class="ph ph-grad ${cls}" style="background:linear-gradient(135deg,${c1},${c2})"><span class="ph-cat">${esc(a.category)}</span><span class="ph-logo">BNU</span></div>`; };
 
@@ -26,7 +26,6 @@ const CSS=`
 html,body{width:100%;max-width:100%}
 body{overflow-x:clip}
 @supports not (overflow:clip){body{overflow-x:hidden}}
-html{scroll-behavior:smooth}
 body{margin:0;position:relative;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 img,iframe,video,table{max-width:100%}
 a{color:inherit;text-decoration:none}a:hover{color:var(--red-dark)}
@@ -52,8 +51,8 @@ nav a:hover,nav a.active{background:var(--red-dark);color:#fff;border-bottom-col
 .ticker{display:flex;align-items:stretch;border-bottom:1px solid var(--line);overflow:hidden;background:#fff;position:relative}
 .ticker .lab{background:#16181d;color:#fff;font-weight:700;padding:7px 14px;white-space:nowrap;flex:0 0 auto;position:relative;z-index:2;display:flex;align-items:center}
 .ticker .view{flex:1 1 auto;min-width:0;overflow:hidden;display:flex;position:relative;z-index:1}
-.ticker .track{display:flex;align-items:center;gap:34px;padding-left:20px;white-space:nowrap;animation:tick 46s linear infinite;font-weight:500;flex:0 0 auto;will-change:transform}
-.ticker:hover .track{animation-play-state:paused}
+.ticker .track{display:flex;align-items:center;gap:34px;padding-left:20px;white-space:nowrap;animation:tick 46s linear infinite;font-weight:500;flex:0 0 auto}
+.ticker:hover .track,body.tab-hidden .ticker .track,body.tab-hidden .live-dot{animation-play-state:paused}
 .ticker .track b{color:var(--red)}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hero{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) 320px;gap:26px;padding:24px 0}
@@ -137,48 +136,62 @@ footer .fnav a{color:#ddd;font-weight:600}
 @media(prefers-reduced-motion:reduce){.ticker .track,.live-dot{animation:none}}
 `;
 const JS=`
-// lazy ad loading: content first, ads after paint / when near viewport, one at a time
+// Ads/popup/social start ONLY after window load, so ad scripts can never
+// delay or block the load event, scrolling, or first paint. (17 Dec fix:
+// initAds() used to run during parse; IntersectionObserver fired at once
+// and injected 5x Adsterra scripts + iframes before load, so load/network
+// never settled on slow mobile connections.)
+function afterLoad(fn,delay){var run=function(){setTimeout(fn,delay||0);};
+ if(document.readyState==='complete')run();
+ else{var done=false;var go=function(){if(!done){done=true;run();}};
+  window.addEventListener('load',go,{once:true});
+  setTimeout(go,15000);}} // fallback only if a stray image hangs load
+document.addEventListener('visibilitychange',function(){
+ document.body.classList.toggle('tab-hidden',document.hidden);});
 var adQueue=[],adBusy=false;
 function runNodes(nodes,parent,done){var i=0;function next(){if(i>=nodes.length)return done&&done();
  var n=nodes[i++];if(n.nodeType===1&&n.tagName==='SCRIPT'){var sc=document.createElement('script');
   for(var j=0;j<n.attributes.length;j++)sc.setAttribute(n.attributes[j].name,n.attributes[j].value);
-  sc.async=false;var fin=false;var go=function(){if(!fin){fin=true;next();}};
-  if(sc.src){sc.onload=go;sc.onerror=go;setTimeout(go,3500);sc.textContent=n.textContent;parent.appendChild(sc);}
+  var fin=false;var go=function(){if(!fin){fin=true;next();}};
+  if(sc.src){sc.onload=go;sc.onerror=go;
+   setTimeout(function(){if(!fin){sc.remove();go();}},4000);
+   parent.appendChild(sc);}
   else{sc.textContent=n.textContent;parent.appendChild(sc);next();}}
  else{parent.appendChild(n.cloneNode(true));next();}}next();}
 function pumpAds(){if(adBusy||!adQueue.length)return;adBusy=true;var job=adQueue.shift();
- runNodes(job.nodes,job.parent,function(){adBusy=false;setTimeout(pumpAds,60);});}
+ runNodes(job.nodes,job.parent,function(){adBusy=false;setTimeout(pumpAds,250);});}
 function queueAd(slot){if(!slot||slot.dataset.adLoaded)return;slot.dataset.adLoaded='1';
  var tpl=slot.querySelector('template.ad-tpl');if(!tpl)return;
  adQueue.push({nodes:[].slice.call(tpl.content.childNodes),parent:slot});tpl.remove();pumpAds();}
+function watchSlot(s){function check(){var f=s.querySelector('iframe,img,ins');
+  var h=f?Math.max(f.offsetHeight||0,parseInt(f.getAttribute&&f.getAttribute('height'))||0):0;
+  if(h>10||s.scrollHeight>60){s.classList.add('filled');
+   var st=s.closest('.sticky-ad');if(st)st.classList.add('has-ad');return true;}return false;}
+ if(check())return;
+ var mo=new MutationObserver(function(){if(check())mo.disconnect();});
+ mo.observe(s,{childList:true,subtree:true});
+ setTimeout(function(){check();mo.disconnect();},20000);}
 function initAds(){var slots=[].slice.call(document.querySelectorAll('.ad-slot'));
+ slots.forEach(watchSlot);
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
-   if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'400px 0px'});
+   if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'200px 0px'});
   slots.forEach(function(s){if(!s.closest('#popup'))io.observe(s);});}
- else slots.forEach(queueAd);
+ else slots.forEach(function(s){if(!s.closest('#popup'))queueAd(s);});
  var sb=document.getElementById('social-bar-tpl');
- if(sb){var loadSb=function(){adQueue.push({nodes:[].slice.call(sb.content.childNodes),parent:document.body});sb.remove();pumpAds();};
-  setTimeout(loadSb,8000);}}
-initAds();
-setTimeout(function(){document.querySelectorAll('.ad-slot').forEach(function(s){if(!s.closest('#popup'))queueAd(s);});},3000);
-
-// collapse empty ad slots, expand when creative loads
-function watchAds(){document.querySelectorAll('.ad-slot').forEach(function(s){
- function check(){var f=s.querySelector('iframe,img,ins');var h=f?Math.max(f.offsetHeight||0,parseInt(f.getAttribute&&f.getAttribute('height'))||0):0;
-  if(h>10||s.scrollHeight>60){s.classList.add('filled');var st=s.closest('.sticky-ad');if(st)st.classList.add('has-ad');}}
- new MutationObserver(check).observe(s,{childList:true,subtree:true,attributes:true});
- var n=0,t=setInterval(function(){check();if(++n>40||s.classList.contains('filled'))clearInterval(t);},1000);check();});}
-watchAds();
+ if(sb)setTimeout(function(){if(!sb.isConnected)return;
+  adQueue.push({nodes:[].slice.call(sb.content.childNodes),parent:document.body});
+  sb.remove();pumpAds();},10000);}
+afterLoad(initAds,1200);
 // tabs
 document.querySelectorAll('.tabs').forEach(function(t){t.querySelectorAll('button').forEach(function(b){b.onclick=function(){
  t.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
  var box=t.parentElement;box.querySelectorAll('ol').forEach(o=>o.style.display=o.dataset.tab===b.dataset.tab?'block':'none');};});});
-// popup: 4s first, 12s show, 10s gap, alternate sides, instant X, no bars
-(function(){var side='right';try{side=localStorage.getItem('bnu-side')==='left'?'right':'left';localStorage.setItem('bnu-side',side);}catch(e){}
-var p=document.getElementById('popup');if(!p)return;
-function show(){queueAd(p.querySelector('.ad-slot'));p.style.left=side==='left'?'14px':'auto';p.style.right=side==='right'?'14px':'auto';p.style.display='block';setTimeout(hide,12000);}
-function hide(){if(p.style.display==='none')return;p.style.display='none';side=side==='left'?'right':'left';setTimeout(show,10000);}
-p.querySelector('.x').onclick=hide;setTimeout(show,4000);})();
+// popup: starts after load; 12s show, 10s gap, alternate sides, instant X, no bars
+afterLoad(function(){var side='right';try{side=localStorage.getItem('bnu-side')==='left'?'right':'left';localStorage.setItem('bnu-side',side);}catch(e){}
+var p=document.getElementById('popup');if(!p)return;var timer=null;
+function show(){queueAd(p.querySelector('.ad-slot'));p.style.left=side==='left'?'14px':'auto';p.style.right=side==='right'?'14px':'auto';p.style.display='block';clearTimeout(timer);timer=setTimeout(hide,12000);}
+function hide(){if(p.style.display==='none')return;p.style.display='none';side=side==='left'?'right':'left';clearTimeout(timer);timer=setTimeout(show,10000);}
+p.querySelector('.x').onclick=hide;timer=setTimeout(show,4000);},0);
 var sx=document.querySelector('.sticky-ad .sx');if(sx)sx.onclick=function(){document.querySelector('.sticky-ad').style.display='none';};
 `;
 function layout(title,desc,main,arts,active='সর্বশেষ',og='/banner.jpg'){
