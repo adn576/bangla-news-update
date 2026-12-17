@@ -111,6 +111,35 @@ footer .fnav a{color:#ddd;font-weight:600}
 #popup .ad-slot.filled{margin:0;background:#fff;display:flex;align-items:center;justify-content:center}
 #popup .ad-slot iframe{width:100%;height:100%;border:0}
 .ad-frame{border:0;display:block;margin:0 auto;max-width:100%;background:transparent}
+
+nav{display:flex;align-items:stretch}
+nav .in{flex:1 1 auto;min-width:0}
+.search-btn{flex:0 0 auto;background:transparent;border:none;border-left:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;padding:0 16px;display:flex;align-items:center;gap:6px;font-family:inherit;font-weight:700;font-size:.95rem}
+.search-btn:hover{background:var(--red-dark)}
+.search-btn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+#searchPanel{position:fixed;inset:0;z-index:300;background:rgba(10,10,12,.62);display:none}
+#searchPanel.open{display:block}
+.search-sheet{background:#fff;max-width:760px;margin:0 auto;max-height:100dvh;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+@media(min-width:800px){.search-sheet{margin-top:48px;border-radius:12px;max-height:calc(100dvh - 96px);overflow:hidden}}
+.search-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:3px solid var(--red)}
+.search-head form{flex:1;display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:4px 6px 4px 16px}
+.search-head input{flex:1;min-width:0;border:none;background:transparent;font-family:inherit;font-size:1.05rem;padding:8px 0;outline:none;color:var(--ink)}
+.search-head .go{background:var(--red);color:#fff;border:none;border-radius:20px;padding:8px 18px;font-family:inherit;font-weight:700;cursor:pointer}
+.search-close{background:none;border:none;font-size:1.35rem;cursor:pointer;color:var(--muted);padding:6px 8px;line-height:1}
+.search-meta{padding:10px 16px 2px;color:var(--muted);font-size:.88rem}
+.search-results{overflow-y:auto;padding:6px 16px 18px;-webkit-overflow-scrolling:touch}
+.sr-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.sr-item img{width:104px;height:70px;object-fit:cover;border-radius:6px;flex:none}
+.sr-item .cat{margin-top:0}
+.sr-item h3{margin:2px 0;font-size:1.02rem;font-weight:600;line-height:1.5}
+.sr-item p{margin:2px 0;color:var(--muted);font-size:.88rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sr-empty{padding:34px 10px;text-align:center;color:var(--muted);font-size:1.02rem}
+.search-page-form{display:flex;gap:8px;margin:18px 0;max-width:640px}
+.search-page-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:24px;padding:12px 18px;font-family:inherit;font-size:1.05rem;outline:none}
+.search-page-form input:focus{border-color:var(--red)}
+.search-page-form button{background:var(--red);color:#fff;border:none;border-radius:24px;padding:12px 24px;font-family:inherit;font-weight:700;cursor:pointer}
+@media(max-width:640px){.search-btn span{display:none}.search-btn{padding:0 14px}.sr-item img{width:86px;height:60px}}
+
 .vid video{width:100%;aspect-ratio:16/9;display:block;border-radius:8px;background:#000;object-fit:cover}
 @media(max-width:1020px){.hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.rail-col{grid-column:1/-1}.cards,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.art-grid{grid-template-columns:1fr}.rail-sticky{position:static}}
 @media(max-width:640px){.masthead{flex-direction:column;align-items:flex-start;gap:10px}.logo{font-size:1.55rem}.logo-row img{height:48px;width:48px}.hero{grid-template-columns:1fr}.lead h1{font-size:1.55rem}.art h1{font-size:1.6rem}
@@ -124,7 +153,8 @@ footer .fnav a{color:#ddd;font-weight:600}
 <header class="wrap masthead"><div class="logo-row"><a href="/bangla-news-update/"><img src="/bangla-news-update/logo.png" alt="Bangla News Update" width="64" height="64" fetchpriority="high"></a>
 <div><div class="logo"><a href="/bangla-news-update/">Bangla News <span>Update</span></a></div><div class="tagline">বাংলা খবর, সবার আগে — সারাদেশের সর্বশেষ সংবাদ</div></div></div>
 <div class="mast-ad"><div class="ad-slot  " data-ad-slot="topBanner"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script>atOptions={'key':'af3571e4f111c5bc1d9e1691e670ecb9','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync="false" src="https://bauval.org/22/af3571e4f111c5bc1d9e1691e670ecb9"></script></template></div></div></header>
-<nav aria-label="বিভাগ"><div class="in"><a class="" href="/bangla-news-update/category/%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%B6%E0%A7%87%E0%A6%B7/">সর্বশেষ</a><a class="" href="/bangla-news-update/category/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6/">বাংলাদেশ</a><a class="active" href="/bangla-news-update/category/%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF/">রাজনীতি</a><a class="" href="/bangla-news-update/category/%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A6%95/">আন্তর্জাতিক</a><a class="" href="/bangla-news-update/category/%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A5-%E0%A6%AC%E0%A6%BE%E0%A6%A3%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%AF/">অর্থ-বাণিজ্য</a><a class="" href="/bangla-news-update/category/%E0%A6%AC%E0%A6%BF%E0%A6%A8%E0%A7%8B%E0%A6%A6%E0%A6%A8/">বিনোদন</a><a class="" href="/bangla-news-update/category/%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE/">খেলা</a></div></nav>
+<nav aria-label="বিভাগ"><div class="in"><a class="" href="/bangla-news-update/category/%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%B6%E0%A7%87%E0%A6%B7/">সর্বশেষ</a><a class="" href="/bangla-news-update/category/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6/">বাংলাদেশ</a><a class="active" href="/bangla-news-update/category/%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF/">রাজনীতি</a><a class="" href="/bangla-news-update/category/%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A6%95/">আন্তর্জাতিক</a><a class="" href="/bangla-news-update/category/%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A5-%E0%A6%AC%E0%A6%BE%E0%A6%A3%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%AF/">অর্থ-বাণিজ্য</a><a class="" href="/bangla-news-update/category/%E0%A6%AC%E0%A6%BF%E0%A6%A8%E0%A7%8B%E0%A6%A6%E0%A6%A8/">বিনোদন</a><a class="" href="/bangla-news-update/category/%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE/">খেলা</a></div><button class="search-btn" type="button" aria-label="খবর খুঁজুন" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg><span>খুঁজুন</span></button></nav>
+<div id="searchPanel" role="dialog" aria-modal="true" aria-label="খবর খুঁজুন"><div class="search-sheet"><div class="search-head"><form action="/bangla-news-update/search/" method="get" role="search"><input type="search" name="q" placeholder="খবর খুঁজুন… যেমন: ঢাকা" aria-label="খবর খুঁজুন" autocomplete="off"><button class="go" type="submit">খুঁজুন</button></form><button class="search-close" type="button" aria-label="বন্ধ করুন">✕</button></div><div class="search-meta"></div><div class="search-results"></div></div></div>
 <div class="ticker"><span class="lab">সর্বশেষ</span><div class="view"><div class="track"><span><a href="/bangla-news-update/news/dmp-421-arrested-dhaka/"><b>●</b> ‘দুই দিনে গ্রেপ্তার ৮৪৮’ — রাজধানীতে ডিএমপির বড় অভিযান</a><a href="/bangla-news-update/news/pakistan-family-10-killed-canal/"><b>●</b> ‘গ্রামের বাড়ি যাওয়া হলো না’ — খালে গাড়ি পড়ে একই পরিবারের ১০ জনের মৃত্যু</a><a href="/bangla-news-update/news/measles-3-more-deaths-885/"><b>●</b> ‘আরও ৩ শিশুর মৃত্যু’ — এক দিনে হামে আক্রান্ত ৮৮৫</a><a href="/bangla-news-update/news/fazlur-rahman-arms-occupation/"><b>●</b> ‘বাংলাদেশ দখলের চেষ্টা হলে অস্ত্র ধরব’ — ফজলুর রহমান</a><a href="/bangla-news-update/news/fugitive-al-leaders-irritation-india/"><b>●</b> ‘ভারতের কাছেও বিরক্তিকর’ — পলাতক আ.লীগ নেতাদের নিয়ে পররাষ্ট্র প্রতিমন্ত্রী</a><a href="/bangla-news-update/news/primary-teacher-50k-recruitment/"><b>●</b> ‘নিয়োগ পাচ্ছেন ৫০ হাজার শিক্ষক’ — পদোন্নতি পাচ্ছেন আরও ৩৬ হাজার</a></span><span aria-hidden="true"><a tabindex="-1" href="/bangla-news-update/news/dmp-421-arrested-dhaka/"><b>●</b> ‘দুই দিনে গ্রেপ্তার ৮৪৮’ — রাজধানীতে ডিএমপির বড় অভিযান</a><a tabindex="-1" href="/bangla-news-update/news/pakistan-family-10-killed-canal/"><b>●</b> ‘গ্রামের বাড়ি যাওয়া হলো না’ — খালে গাড়ি পড়ে একই পরিবারের ১০ জনের মৃত্যু</a><a tabindex="-1" href="/bangla-news-update/news/measles-3-more-deaths-885/"><b>●</b> ‘আরও ৩ শিশুর মৃত্যু’ — এক দিনে হামে আক্রান্ত ৮৮৫</a><a tabindex="-1" href="/bangla-news-update/news/fazlur-rahman-arms-occupation/"><b>●</b> ‘বাংলাদেশ দখলের চেষ্টা হলে অস্ত্র ধরব’ — ফজলুর রহমান</a><a tabindex="-1" href="/bangla-news-update/news/fugitive-al-leaders-irritation-india/"><b>●</b> ‘ভারতের কাছেও বিরক্তিকর’ — পলাতক আ.লীগ নেতাদের নিয়ে পররাষ্ট্র প্রতিমন্ত্রী</a><a tabindex="-1" href="/bangla-news-update/news/primary-teacher-50k-recruitment/"><b>●</b> ‘নিয়োগ পাচ্ছেন ৫০ হাজার শিক্ষক’ — পদোন্নতি পাচ্ছেন আরও ৩৬ হাজার</a></span></div></div></div>
 <main class="wrap" id="main"><a class="back" href="/bangla-news-update/">← হোমপেজে ফিরুন</a><div class="art-grid"><article class="art">
 <div class="cat">রাজনীতি</div><h1>‘অখণ্ড বাংলার’ মানচিত্র পোস্ট হাসনাত-পাটওয়ারীর, ‘হঠকারী’ বলল এনসিপি</h1><p class="standfirst">বিজয় দিবসের প্রথম প্রহরে ‘অখণ্ড বাংলার’ মানচিত্র ফেসবুকে পোস্ট করেন এনসিপির দুই নেতা হাসনাত আবদুল্লাহ ও নাসীরুদ্দীন পাটওয়ারী। দল বলছে, আলোচনা ছাড়া দেওয়া এই পোস্ট তারা সমর্থন করে না।</p>
@@ -223,4 +253,85 @@ function show(){var slot=p.querySelector('.ad-slot');queueAd(slot);
  p.style.left=side==='left'?'14px':'auto';p.style.right=side==='right'?'14px':'auto';p.style.display='block';clearTimeout(timer);timer=setTimeout(hide,12000);}
 function hide(){if(p.style.display==='none')return;p.style.display='none';side=side==='left'?'right':'left';clearTimeout(timer);timer=setTimeout(show,10000);}
 p.querySelector('.x').onclick=hide;timer=setTimeout(show,6000);},0);
+
+// --- Search (Adnan 17 Dec: Somoy-style search bar) ---
+// Lazy: index fetched only when search first opened/used, so page load
+// and ads are never delayed. Searches headline/summary/category/body.
+var BNU_BASE=location.pathname.indexOf('/bangla-news-update/')===0?'/bangla-news-update':'';
+var bnuIndex=null,bnuIndexPromise=null;
+function bnuNorm(t){return String(t||'').normalize('NFC').toLowerCase()
+ .replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);})
+ .replace(/[\u200c\u200d]/g,'').replace(/[‘’“”"'।,;:!?()\[\]{}<>\/\\|@#$%^&*_+=~.-]/g,' ')
+ .replace(/s+/g,' ').trim();}
+function bnuLoadIndex(){if(bnuIndex)return Promise.resolve(bnuIndex);
+ if(!bnuIndexPromise)bnuIndexPromise=fetch(BNU_BASE+'/search-index.json')
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(function(d){bnuIndex=d.map(function(a){a._h=bnuNorm(a.headline);
+    a._s=bnuNorm(a.summary);a._c=bnuNorm(a.category);a._b=bnuNorm(a.body);return a;});
+   return bnuIndex;});
+ return bnuIndexPromise;}
+function bnuSearch(q){var toks=bnuNorm(q).split(' ').filter(Boolean);
+ if(!toks.length)return bnuIndex.slice(0,6);
+ var out=[];
+ bnuIndex.forEach(function(a){var score=0,ok=true;
+  toks.forEach(function(t){var hit=0;
+   if(a._h.indexOf(t)>-1)hit+=10; if(a._c.indexOf(t)>-1)hit+=4;
+   if(a._s.indexOf(t)>-1)hit+=3; if(a._b.indexOf(t)>-1)hit+=1;
+   if(!hit)ok=false; score+=hit;});
+  if(ok)out.push({a:a,score:score});});
+ out.sort(function(x,y){return y.score-x.score||new Date(y.a.published)-new Date(x.a.published);});
+ return out.map(function(x){return x.a;});}
+function bnuRender(box,meta,results,q){
+ box.textContent='';
+ if(meta)meta.textContent=q?('“'+q+'” — '+results.length.toLocaleString('bn-BD')+'টি খবর পাওয়া গেছে'):'সর্বশেষ খবর';
+ if(!results.length){var e=document.createElement('div');e.className='sr-empty';
+  e.textContent='কোনো খবর পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।';box.appendChild(e);return;}
+ results.slice(0,30).forEach(function(a){
+  var item=document.createElement('a');item.className='sr-item';
+  item.href=BNU_BASE+'/news/'+a.id+'/';
+  if(a.image){var img=document.createElement('img');img.loading='lazy';img.alt='';
+   img.src=a.image.indexOf('/')===0&&a.image.indexOf(BNU_BASE+'/')!==0?BNU_BASE+a.image:a.image;
+   item.appendChild(img);}
+  var div=document.createElement('div');
+  var cat=document.createElement('div');cat.className='cat';cat.textContent=a.category;
+  var h=document.createElement('h3');h.textContent=a.headline;
+  var p=document.createElement('p');p.textContent=a.summary||'';
+  div.appendChild(cat);div.appendChild(h);div.appendChild(p);
+  item.appendChild(div);box.appendChild(item);});}
+(function(){var panel=document.getElementById('searchPanel');if(!panel)return;
+ var input=panel.querySelector('input'),box=panel.querySelector('.search-results'),
+     meta=panel.querySelector('.search-meta'),timer=null,lastFocus=null;
+ function run(){var q=input.value.trim();
+  bnuLoadIndex().then(function(){bnuRender(box,meta,bnuSearch(q),q);})
+   .catch(function(){box.textContent='';var e=document.createElement('div');
+    e.className='sr-empty';e.textContent='খোঁজা যাচ্ছে না, আবার চেষ্টা করুন।';box.appendChild(e);});}
+ function open(){lastFocus=document.activeElement;panel.classList.add('open');
+  document.body.style.overflow='hidden';run();
+  setTimeout(function(){input.focus();},30);}
+ function close(){panel.classList.remove('open');document.body.style.overflow='';
+  if(lastFocus)lastFocus.focus();}
+ document.querySelectorAll('.search-btn').forEach(function(b){b.onclick=open;});
+ panel.querySelector('.search-close').onclick=close;
+ panel.addEventListener('click',function(e){if(e.target===panel)close();});
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&panel.classList.contains('open'))close();});
+ input.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(run,180);});
+ panel.querySelector('form').addEventListener('submit',function(e){e.preventDefault();
+  var q=input.value.trim();if(q)location.href=BNU_BASE+'/search/?q='+encodeURIComponent(q);});
+ // dedicated /search/ page
+ var pageBox=document.getElementById('searchPageResults');
+ if(pageBox){var q0=new URLSearchParams(location.search).get('q')||'';
+  var pin=document.getElementById('searchPageInput');if(pin)pin.value=q0;
+  var pmeta=document.getElementById('searchPageMeta');
+  var prun=function(){var q=pin?pin.value.trim():q0;
+   bnuLoadIndex().then(function(){bnuRender(pageBox,pmeta,bnuSearch(q),q);})
+    .catch(function(){pageBox.textContent='খোঁজা যাচ্ছে না, আবার চেষ্টা করুন।';});};
+  prun();
+  if(pin)pin.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(prun,180);});
+  var pf=document.getElementById('searchPageForm');
+  if(pf)pf.addEventListener('submit',function(e){e.preventDefault();
+   var q=pin.value.trim();
+   history.replaceState(null,'',BNU_BASE+'/search/'+(q?'?q='+encodeURIComponent(q):''));
+   prun();});}
+})();
 </script></body></html>
