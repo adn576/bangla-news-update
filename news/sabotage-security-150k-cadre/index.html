@@ -4,10 +4,14 @@
 <link rel="icon" href="/bangla-news-update/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap" rel="stylesheet"></noscript><style>
 :root{--red:#d92323;--red-dark:#b31217;--ink:#16181d;--muted:#5b6068;--line:#e6e7ea;--bg:#fff;--soft:#f6f6f7}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{margin:0;position:relative;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+img,iframe,video,table{max-width:100%}
 a{color:inherit;text-decoration:none}a:hover{color:var(--red-dark)}
-.wrap{max-width:1240px;margin:auto;padding:0 16px}
+.wrap{width:100%;max-width:1240px;margin:auto;padding:0 16px}
+.topbar,nav,.ticker,footer{width:100%;max-width:100vw}
 .topbar{background:#111;color:#eee;font-size:.82rem;padding:8px 0}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;animation:pulse 1.4s infinite}
@@ -20,10 +24,11 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--red-dark)}
 .tagline{font-size:.78rem;color:var(--muted)}
 .mast-ad{flex:1;min-width:0}
 nav{background:var(--red);position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-nav .in{max-width:1240px;margin:auto;padding:0 16px;display:flex;overflow-x:auto;scrollbar-width:none}
+nav .in{width:100%;max-width:1240px;margin:auto;padding:0 16px;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 nav .in::-webkit-scrollbar{display:none}
 nav a{color:#fff;padding:10px 14px;font-weight:600;font-size:1rem;white-space:nowrap;border-bottom:3px solid transparent}
 nav a:hover,nav a.active{background:var(--red-dark);color:#fff;border-bottom-color:#fff}
+.hero>*,.cards>*,.vids>*,.art-grid>*{min-width:0}
 .ticker{display:flex;align-items:stretch;border-bottom:1px solid var(--line);overflow:hidden;background:#fff;position:relative}
 .ticker .lab{background:#16181d;color:#fff;font-weight:700;padding:7px 14px;white-space:nowrap;flex:0 0 auto;position:relative;z-index:2;display:flex;align-items:center}
 .ticker .view{flex:1 1 auto;min-width:0;overflow:hidden;display:flex;position:relative;z-index:1}
@@ -31,7 +36,7 @@ nav a:hover,nav a.active{background:var(--red-dark);color:#fff;border-bottom-col
 .ticker:hover .track{animation-play-state:paused}
 .ticker .track b{color:var(--red)}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.hero{display:grid;grid-template-columns:1.9fr 1fr 320px;gap:26px;padding:24px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) 320px;gap:26px;padding:24px 0}
 .ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
 .ph-grad{position:relative;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden}
 .ph-grad:before{content:'';position:absolute;width:70%;height:140%;border-radius:50%;background:rgba(255,255,255,.09);right:-25%;top:-30%}
@@ -59,23 +64,23 @@ nav a:hover,nav a.active{background:var(--red-dark);color:#fff;border-bottom-col
 .sec-head:before{content:'';width:10px;height:22px;background:var(--red)}
 .sec-head h2{font-family:'Noto Serif Bengali',serif;font-size:1.45rem;font-weight:800;margin:0}
 .sec-head .more{margin-left:auto;color:var(--red);font-weight:700;font-size:.9rem}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .card .ph{aspect-ratio:16/10}
 .card h3{font-size:1.06rem;font-weight:600;line-height:1.55;margin:6px 0}
 .card p{color:var(--muted);font-size:.9rem;line-height:1.65;margin:4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .video-strip{background:#111318;border-radius:10px;padding:20px;margin:30px 0;color:#fff}
 .video-strip .sec-head{border-bottom-color:#333}.video-strip h2{color:#fff}
-.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .vid .thumb{position:relative}.vid .ph{aspect-ratio:16/9}
 .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .play i{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
 .vid h3{color:#fff;font-size:1rem;line-height:1.55;margin:8px 0}
-.ad-slot{position:relative;text-align:center;margin:0 auto;min-height:0;height:0;overflow:hidden;transition:height .3s}
+.ad-slot{position:relative;text-align:center;margin:0 auto;max-width:100%;min-height:0;height:0;overflow:hidden;transition:height .3s}
 .ad-slot.filled{height:auto;margin:16px auto}
 .ad-tag{display:none;position:absolute;top:0;left:0;background:rgba(0,0,0,.65);color:#fff;font-size:.68rem;padding:2px 7px;z-index:3;border-radius:0 0 4px 0}
 .ad-slot.filled .ad-tag{display:block}
-.ad-slot iframe{max-width:100%}
-.art-grid{display:grid;grid-template-columns:1fr 320px;gap:34px;padding:24px 0}
+.ad-slot iframe,.ad-slot ins,.ad-slot img{max-width:100%!important}
+.art-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:34px;padding:24px 0}
 .art h1{font-family:'Noto Serif Bengali',serif;font-size:2.15rem;font-weight:800;line-height:1.35;margin:8px 0}
 .standfirst{font-size:1.12rem;line-height:1.75;color:#333;font-weight:500}
 .byline{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:14px 0;flex-wrap:wrap;gap:10px}
@@ -104,10 +109,10 @@ footer .fnav a{color:#ddd;font-weight:600}
 .sticky-ad .ad-slot.filled{margin:4px auto}
 .sticky-ad .sx{position:absolute;top:-14px;right:8px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;z-index:5;display:none}
 .sticky-ad.has-ad .sx{display:block}
-@media(max-width:1020px){.hero{grid-template-columns:1.6fr 1fr}.rail-col{grid-column:1/-1}.cards,.vids{grid-template-columns:repeat(2,1fr)}.art-grid{grid-template-columns:1fr}.rail-sticky{position:static}}
+@media(max-width:1020px){.hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.rail-col{grid-column:1/-1}.cards,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.art-grid{grid-template-columns:1fr}.rail-sticky{position:static}}
 @media(max-width:640px){.masthead{flex-direction:column;align-items:flex-start;gap:10px}.logo{font-size:1.55rem}.logo-row img{height:48px;width:48px}.hero{grid-template-columns:1fr}.lead h1{font-size:1.55rem}.art h1{font-size:1.6rem}
 .cards{grid-template-columns:1fr}.card{display:flex;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}.card .ph{width:128px;height:86px;aspect-ratio:auto;flex:none}.card p{display:none}.card .ph-logo{font-size:1.2rem}
-.vids{grid-template-columns:repeat(2,1fr)}#popup{width:46vw;aspect-ratio:1;bottom:104px}#popup .x{width:28px;height:28px}nav a{font-size:.92rem;padding:9px 11px}}
+.vids{grid-template-columns:repeat(2,minmax(0,1fr))}#popup{width:46vw;aspect-ratio:1;bottom:104px}#popup .x{width:28px;height:28px}nav a{font-size:.92rem;padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){.ticker .track,.live-dot{animation:none}}
 </style></head><body>
 <div class="topbar"><div class="wrap"><span>বৃহস্পতিবার, ১৭ ডিসেম্বর, ২০২৬</span><span><span class="live-dot"></span>আজকের খবর</span></div></div>
@@ -124,7 +129,7 @@ footer .fnav a{color:#ddd;font-weight:600}
 <div class="body"><p>কার্যক্রম নিষিদ্ধ আওয়ামী লীগের নেতাকর্মীদের সম্ভাব্য নাশকতা ও সহিংসতা ঠেকাতে দেশজুড়ে নিরাপত্তা প্রস্তুতি জোরদার করেছে আইনশৃঙ্খলা রক্ষাকারী বাহিনী। প্রথম ধাপে ১৭ থেকে ৩১ ডিসেম্বর পর্যন্ত ১৫ দিনের বিশেষ কর্মপরিকল্পনা নেওয়া হয়েছে বলে প্রতিবেদনে বলা হয়েছে।</p><p>পুলিশের দাবি, নাশকতা চালাতে পারে এমন দেড় লাখের বেশি ক্যাডারকে চিহ্নিত করে বিশেষ নজরদারিতে রাখা হয়েছে। দেশ-বিদেশ থেকে অর্থের জোগান ও যোগাযোগের নেটওয়ার্ক শনাক্তে গোয়েন্দা তৎপরতাও চলছে। পেট্রোল পাম্প, কারাগার ও সীমান্ত এলাকায় বাড়ানো হয়েছে নজরদারি।</p><div class="ad-slot " data-ad-slot="inArticle"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e631d807c2e4256f81a3611184c3353e"></script><div id="container-e631d807c2e4256f81a3611184c3353e"></div></template></div><p>চার স্তরের নিরাপত্তার মধ্যে রয়েছে পালটা গোয়েন্দা তৎপরতা, তথ্যপ্রযুক্তিনির্ভর নজরদারি, পোশাকধারী বাহিনীর দৃশ্যমান উপস্থিতি ও টহল এবং পুলিশ, এসআরবি, বিজিবি, আনসার ও গোয়েন্দা সংস্থার মধ্যে সমন্বয়। সারা দেশে এক লাখ ৭০ হাজার থেকে এক লাখ ৮০ হাজার পুলিশ সদস্য মোতায়েনের পরিকল্পনার কথাও জানানো হয়েছে।</p><p>পুলিশ সদর দপ্তরের মুখপাত্র সহকারী মহাপরিদর্শক কামারুম মুনিরা বলেছেন, সারা দেশে নিরাপত্তাব্যবস্থা জোরদার করা হয়েছে। পুলিশের পরিসংখ্যান অনুযায়ী, ১ নভেম্বর থেকে ১৪ ডিসেম্বর পর্যন্ত ২৪৭টি স্থানে ককটেল বিস্ফোরণ ও ১৩৩টি পরিবহণে অগ্নিসংযোগের ঘটনা ঘটেছে।</p></div><div class="ad-slot " data-ad-slot="topBanner"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script>atOptions={'key':'af3571e4f111c5bc1d9e1691e670ecb9','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync="false" src="https://bauval.org/22/af3571e4f111c5bc1d9e1691e670ecb9"></script></template></div>
 <p class="meta">সূত্র: যুগান্তরের প্রতিবেদন ও পুলিশ সদর দপ্তরের বক্তব্য অবলম্বনে</p>
 <div class="tags"><a href="/bangla-news-update/category/%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF/">রাজনীতি</a><a href="/bangla-news-update/">বাংলা খবর</a><a href="/bangla-news-update/">আজকের খবর</a><a href="/bangla-news-update/">ব্রেকিং নিউজ</a></div>
-<section class="sec"><div class="sec-head"><h2>সংশ্লিষ্ট খবর</h2></div><div class="cards" style="grid-template-columns:repeat(2,1fr)"><div class="card"><a href="/bangla-news-update/news/hasina-death-sentence-no-barrier/"><img class="ph " src="/bangla-news-update/images/hasina-death-sentence-no-barrier.jpg" alt="‘ফিরলেই মৃত্যুদণ্ড কার্যকরে বাধা নেই’ — হাসিনা নিয়ে চিফ প্রসিকিউটর" loading="lazy"></a><div><div class="cat">রাজনীতি</div>
+<section class="sec"><div class="sec-head"><h2>সংশ্লিষ্ট খবর</h2></div><div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card"><a href="/bangla-news-update/news/hasina-death-sentence-no-barrier/"><img class="ph " src="/bangla-news-update/images/hasina-death-sentence-no-barrier.jpg" alt="‘ফিরলেই মৃত্যুদণ্ড কার্যকরে বাধা নেই’ — হাসিনা নিয়ে চিফ প্রসিকিউটর" loading="lazy"></a><div><div class="cat">রাজনীতি</div>
 <h3><a href="/bangla-news-update/news/hasina-death-sentence-no-barrier/">‘ফিরলেই মৃত্যুদণ্ড কার্যকরে বাধা নেই’ — হাসিনা নিয়ে চিফ প্রসিকিউটর</a></h3><p>শেখ হাসিনাকে যে প্রক্রিয়াতেই দেশে ফেরানো হোক, তার মৃত্যুদণ্ড কার্যকরে আইনি বাধা নেই বলে জানিয়েছেন আন্তর্জাতিক অপরাধ ট্রাইব্যুনালের চিফ প্রসিকিউটর মো. আমিনুল ইসলাম। আপিলের সময়ও শেষ হয়ে গেছে বলে জানান তিনি।</p><div class="meta">১৭ ডিসেম্বর, ২০২৬ এ ৭:০৫ PM</div></div></div><div class="card"><a href="/bangla-news-update/news/akhanda-bangla-map-ncp/"><img class="ph " src="/bangla-news-update/images/akhanda-bangla-map-ncp.jpg" alt="‘অখণ্ড বাংলার’ মানচিত্র পোস্ট হাসনাত-পাটওয়ারীর, ‘হঠকারী’ বলল এনসিপি" loading="lazy"></a><div><div class="cat">রাজনীতি</div>
 <h3><a href="/bangla-news-update/news/akhanda-bangla-map-ncp/">‘অখণ্ড বাংলার’ মানচিত্র পোস্ট হাসনাত-পাটওয়ারীর, ‘হঠকারী’ বলল এনসিপি</a></h3><p>বিজয় দিবসের প্রথম প্রহরে ‘অখণ্ড বাংলার’ মানচিত্র ফেসবুকে পোস্ট করেন এনসিপির দুই নেতা হাসনাত আবদুল্লাহ ও নাসীরুদ্দীন পাটওয়ারী। দল বলছে, আলোচনা ছাড়া দেওয়া এই পোস্ট তারা সমর্থন করে না।</p><div class="meta">১৭ ডিসেম্বর, ২০২৬ এ ৭:০৪ PM</div></div></div><div class="card"><a href="/bangla-news-update/news/cumilla-jubo-league-17-detained/"><img class="ph " src="/bangla-news-update/images/cumilla-jubo-league-17-detained.jpg" alt="‘মাইক্রোবাসভর্তি লগি-বৈঠা’ — কুমিল্লায় যুবলীগের মিছিল থেকে আটক ১৭" loading="lazy"></a><div><div class="cat">বাংলাদেশ</div>
 <h3><a href="/bangla-news-update/news/cumilla-jubo-league-17-detained/">‘মাইক্রোবাসভর্তি লগি-বৈঠা’ — কুমিল্লায় যুবলীগের মিছিল থেকে আটক ১৭</a></h3><p>কুমিল্লার বুড়িচংয়ে কার্যক্রম নিষিদ্ধ যুবলীগের মিছিল থেকে ১৭ জনকে আটক করেছে পুলিশ। তাদের বহনকারী মাইক্রোবাস থেকে ২৫টি লগি-বৈঠা, ৫০টি লাঠি ও একটি ব্যানার জব্দ করা হয়েছে।</p><div class="meta">১৭ ডিসেম্বর, ২০২৬ এ ৭:০৩ PM</div></div></div><div class="card"><a href="/bangla-news-update/news/ramgarh-tripura-7-detained-released/"><img class="ph " src="/bangla-news-update/images/ramgarh-tripura-7-detained-released.jpg" alt="‘কাজ না পেয়ে ফিরলেন দেশে’ — ত্রিপুরা সীমান্তে নারী-শিশুসহ আটক ৭, পরে মুক্তি" loading="lazy"></a><div><div class="cat">বাংলাদেশ</div>
