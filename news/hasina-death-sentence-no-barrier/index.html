@@ -2,7 +2,7 @@
 <title>‘ফিরলেই মৃত্যুদণ্ড কার্যকরে বাধা নেই’ — হাসিনা নিয়ে চিফ প্রসিকিউটর | Bangla News Update</title><meta name="description" content="শেখ হাসিনাকে যে প্রক্রিয়াতেই দেশে ফেরানো হোক, তার মৃত্যুদণ্ড কার্যকরে আইনি বাধা নেই বলে জানিয়েছেন আন্তর্জাতিক অপরাধ ট্রাইব্যুনালের চিফ প্রসিকিউটর মো. আমিনুল ইসলাম। আপিলের সময়ও শেষ হয়ে গেছে বলে জানান তিনি।">
 <meta property="og:title" content="‘ফিরলেই মৃত্যুদণ্ড কার্যকরে বাধা নেই’ — হাসিনা নিয়ে চিফ প্রসিকিউটর | Bangla News Update"><meta property="og:description" content="শেখ হাসিনাকে যে প্রক্রিয়াতেই দেশে ফেরানো হোক, তার মৃত্যুদণ্ড কার্যকরে আইনি বাধা নেই বলে জানিয়েছেন আন্তর্জাতিক অপরাধ ট্রাইব্যুনালের চিফ প্রসিকিউটর মো. আমিনুল ইসলাম। আপিলের সময়ও শেষ হয়ে গেছে বলে জানান তিনি।"><meta property="og:image" content="/bangla-news-update/banner.jpg">
 <link rel="icon" href="/bangla-news-update/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap" rel="stylesheet"><style>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap" rel="stylesheet"></noscript><style>
 :root{--red:#d92323;--red-dark:#b31217;--ink:#16181d;--muted:#5b6068;--line:#e6e7ea;--bg:#fff;--soft:#f6f6f7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -157,14 +157,15 @@ function queueAd(slot){if(!slot||slot.dataset.adLoaded)return;slot.dataset.adLoa
  adQueue.push({nodes:[].slice.call(tpl.content.childNodes),parent:slot});tpl.remove();pumpAds();}
 function initAds(){var slots=[].slice.call(document.querySelectorAll('.ad-slot'));
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
-   if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'700px 0px'});
+   if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'250px 0px'});
   slots.forEach(function(s){if(!s.closest('#popup'))io.observe(s);});}
  else slots.forEach(queueAd);
  var sb=document.getElementById('social-bar-tpl');
  if(sb){var loadSb=function(){adQueue.push({nodes:[].slice.call(sb.content.childNodes),parent:document.body});sb.remove();pumpAds();};
-  if(document.readyState==='complete')setTimeout(loadSb,1500);
-  else window.addEventListener('load',function(){setTimeout(loadSb,1500);});}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAds);else initAds();
+  if(document.readyState==='complete')setTimeout(loadSb,5000);
+  else window.addEventListener('load',function(){setTimeout(loadSb,5000);});}}
+function startAds(){if('requestIdleCallback' in window)requestIdleCallback(initAds,{timeout:2500});else setTimeout(initAds,800);}
+if(document.readyState==='complete')startAds();else window.addEventListener('load',startAds);
 
 // collapse empty ad slots, expand when creative loads
 function watchAds(){document.querySelectorAll('.ad-slot').forEach(function(s){

@@ -145,14 +145,15 @@ function queueAd(slot){if(!slot||slot.dataset.adLoaded)return;slot.dataset.adLoa
  adQueue.push({nodes:[].slice.call(tpl.content.childNodes),parent:slot});tpl.remove();pumpAds();}
 function initAds(){var slots=[].slice.call(document.querySelectorAll('.ad-slot'));
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
-   if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'700px 0px'});
+   if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'250px 0px'});
   slots.forEach(function(s){if(!s.closest('#popup'))io.observe(s);});}
  else slots.forEach(queueAd);
  var sb=document.getElementById('social-bar-tpl');
  if(sb){var loadSb=function(){adQueue.push({nodes:[].slice.call(sb.content.childNodes),parent:document.body});sb.remove();pumpAds();};
-  if(document.readyState==='complete')setTimeout(loadSb,1500);
-  else window.addEventListener('load',function(){setTimeout(loadSb,1500);});}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAds);else initAds();
+  if(document.readyState==='complete')setTimeout(loadSb,5000);
+  else window.addEventListener('load',function(){setTimeout(loadSb,5000);});}}
+function startAds(){if('requestIdleCallback' in window)requestIdleCallback(initAds,{timeout:2500});else setTimeout(initAds,800);}
+if(document.readyState==='complete')startAds();else window.addEventListener('load',startAds);
 
 // collapse empty ad slots, expand when creative loads
 function watchAds(){document.querySelectorAll('.ad-slot').forEach(function(s){
@@ -180,7 +181,7 @@ function layout(title,desc,main,arts,active='সর্বশেষ'){
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="/banner.jpg">
 <link rel="icon" href="/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap" rel="stylesheet"><style>${CSS}</style></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap" rel="stylesheet"></noscript><style>${CSS}</style></head><body>
 <div class="topbar"><div class="wrap"><span>${today}</span><span><span class="live-dot"></span>আজকের খবর</span></div></div>
 <header class="wrap masthead"><div class="logo-row"><a href="/"><img src="/logo.png" alt="Bangla News Update" width="64" height="64" fetchpriority="high"></a>
 <div><div class="logo"><a href="/">Bangla News <span>Update</span></a></div><div class="tagline">বাংলা খবর, সবার আগে — সারাদেশের সর্বশেষ সংবাদ</div></div></div>
