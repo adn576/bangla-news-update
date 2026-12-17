@@ -16,16 +16,15 @@ const adSlot = (kind='inArticle', cls='') => { const cfg=adsCfg(); let code=cfg[
   return `<div class="ad-slot ${cls}" data-ad-slot="${kind}"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl">${code}</template></div>`; };
 // photo panel: article image if present else designed gradient panel with category
 const hues={'বাংলাদেশ':['#0b6e4f','#083b2a'],'রাজনীতি':['#7a1020','#3d0810'],'আন্তর্জাতিক':['#144a7a','#0a2742'],'অর্থ-বাণিজ্য':['#8a5a00','#4a2f00'],'বিনোদন':['#6a1b7a','#380d42'],'খেলা':['#0d6e2e','#064018']};
-const thumb=(a,cls='')=>{ if(a.image) return `<img class="ph ${cls}" src="${esc(a.image)}" alt="${esc(a.headline)}" loading="lazy" decoding="async">`;
+const thumb=(a,cls='',eager=false)=>{ if(a.image) return `<img class="ph ${cls}" src="${esc(a.image)}" alt="${esc(a.headline)}" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async">`;
  const [c1,c2]=hues[a.category]||['#d92323','#7a0d12'];
  return `<div class="ph ph-grad ${cls}" style="background:linear-gradient(135deg,${c1},${c2})"><span class="ph-cat">${esc(a.category)}</span><span class="ph-logo">BNU</span></div>`; };
 
 const CSS=`
 :root{--red:#d92323;--red-dark:#b31217;--ink:#16181d;--muted:#5b6068;--line:#e6e7ea;--bg:#fff;--soft:#f6f6f7}
 *{box-sizing:border-box}
-html,body{width:100%;max-width:100%}
-body{overflow-x:clip}
-@supports not (overflow:clip){body{overflow-x:hidden}}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
 body{margin:0;position:relative;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 img,iframe,video,table{max-width:100%}
 a{color:inherit;text-decoration:none}a:hover{color:var(--red-dark)}
@@ -50,7 +49,7 @@ nav a:hover,nav a.active{background:var(--red-dark);color:#fff;border-bottom-col
 .hero>*,.cards>*,.vids>*,.art-grid>*{min-width:0}
 .ticker{display:flex;align-items:stretch;border-bottom:1px solid var(--line);overflow:hidden;background:#fff;position:relative}
 .ticker .lab{background:#16181d;color:#fff;font-weight:700;padding:7px 14px;white-space:nowrap;flex:0 0 auto;position:relative;z-index:2;display:flex;align-items:center}
-.ticker .view{flex:1 1 auto;min-width:0;overflow:hidden;display:flex;position:relative;z-index:1}
+.ticker .view{flex:1 1 auto;min-width:0;overflow:hidden;display:flex;position:relative;z-index:1;background:#fff}
 .ticker .track{display:flex;align-items:center;gap:34px;padding-left:20px;white-space:nowrap;animation:tick 46s linear infinite;font-weight:500;flex:0 0 auto}
 .ticker:hover .track,body.tab-hidden .ticker .track,body.tab-hidden .live-dot{animation-play-state:paused}
 .ticker .track b{color:var(--red)}
@@ -94,9 +93,8 @@ nav a:hover,nav a.active{background:var(--red-dark);color:#fff;border-bottom-col
 .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .play i{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
 .vid h3{color:#fff;font-size:1rem;line-height:1.55;margin:8px 0}
-.ad-slot{position:relative;text-align:center;margin:14px auto;max-width:100%;min-height:50px;overflow:hidden}
-.ad-slot[data-ad-slot='inArticle']{min-height:90px}
-.ad-slot.filled{height:auto;margin:16px auto}
+.ad-slot{position:relative;text-align:center;margin:0 auto;max-width:100%;min-height:1px;overflow:hidden}
+.ad-slot.filled{height:auto;margin:14px auto;overflow:visible}
 .ad-tag{display:none;position:absolute;top:0;left:0;background:rgba(0,0,0,.65);color:#fff;font-size:.68rem;padding:2px 7px;z-index:3;border-radius:0 0 4px 0}
 .ad-slot.filled .ad-tag{display:block}
 .ad-slot iframe,.ad-slot ins,.ad-slot img{max-width:100%!important}
@@ -119,39 +117,35 @@ footer nav2{display:block}
 footer .fnav{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}
 footer .fnav a{color:#ddd;font-weight:600}
 #popup{touch-action:pan-y;position:fixed;bottom:96px;width:min(280px,64vw);aspect-ratio:16/9;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.4);z-index:999;display:none;overflow:hidden;background:linear-gradient(135deg,#d92323,#7a0d12);color:#fff}
-#popup .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:15px;cursor:pointer;z-index:5}
+#popup .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:15px;cursor:pointer;z-index:10}
 #popup .promo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:14px}
 #popup .promo b{font-family:'Noto Serif Bengali',serif;font-size:1.25rem}
 #popup .promo span{font-size:.85rem;opacity:.92}
-#popup .ad-slot{position:absolute;inset:0;margin:0;min-height:0;touch-action:pan-y}
-#popup .ad-slot.filled{margin:0;background:#fff}
-.sticky-ad{touch-action:pan-y;pointer-events:none;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(900px,100%);background:rgba(255,255,255,.97);border-top:1px solid var(--line);z-index:998;text-align:center}
-.sticky-ad.has-ad{pointer-events:auto}.sticky-ad .ad-slot{min-height:0;margin:0}.sticky-ad .ad-slot.filled{margin:4px auto}
-.sticky-ad .sx{position:absolute;top:-14px;right:8px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;z-index:5;display:none}
-.sticky-ad.has-ad .sx{display:block}
+#popup .ad-slot{position:absolute;inset:0;margin:0;min-height:0;height:auto;touch-action:pan-y;pointer-events:none}
+#popup .ad-slot.filled{margin:0;background:#fff;pointer-events:auto}
 @media(max-width:1020px){.hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.rail-col{grid-column:1/-1}.cards,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.art-grid{grid-template-columns:1fr}.rail-sticky{position:static}}
 @media(max-width:640px){.masthead{flex-direction:column;align-items:flex-start;gap:10px}.logo{font-size:1.55rem}.logo-row img{height:48px;width:48px}.hero{grid-template-columns:1fr}.lead h1{font-size:1.55rem}.art h1{font-size:1.6rem}
 .cards{grid-template-columns:1fr}.card{display:flex;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}.card .ph{width:128px;height:86px;aspect-ratio:auto;flex:none}.card p{display:none}.card .ph-logo{font-size:1.2rem}
-.vids{grid-template-columns:repeat(2,minmax(0,1fr))}#popup{width:46vw;aspect-ratio:1;bottom:104px}#popup .x{width:28px;height:28px}nav a{font-size:.92rem;padding:9px 11px}}
+.vids{grid-template-columns:repeat(2,minmax(0,1fr))}#popup{width:min(240px,54vw);aspect-ratio:16/9;bottom:20px}.mast-ad{width:100%}.masthead{width:100%}#popup .x{width:28px;height:28px}nav a{font-size:.92rem;padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){.ticker .track,.live-dot{animation:none}}
 `;
 const JS=`
-// Ads/popup/social start ONLY after window load, so ad scripts can never
+// Ads/popup start ONLY after window load, so ad scripts can never
 // delay or block the load event, scrolling, or first paint. (17 Dec fix:
 // initAds() used to run during parse; IntersectionObserver fired at once
 // and injected 5x Adsterra scripts + iframes before load, so load/network
 // never settled on slow mobile connections.)
 function afterLoad(fn,delay){var run=function(){setTimeout(fn,delay||0);};
  if(document.readyState==='complete')run();
- else{var done=false;var go=function(){if(!done){done=true;run();}};
-  window.addEventListener('load',go,{once:true});
-  setTimeout(go,15000);}} // fallback only if a stray image hangs load
+ else window.addEventListener('load',run,{once:true});}
+// NO timed fallback: injecting an ad script before load fires delays the
+// load event itself, which is exactly the hang Adnan reported 17 Dec.
 document.addEventListener('visibilitychange',function(){
  document.body.classList.toggle('tab-hidden',document.hidden);});
 var adQueue=[],adBusy=false;
 function runNodes(nodes,parent,done){var i=0;function next(){if(i>=nodes.length)return done&&done();
  var n=nodes[i++];if(n.nodeType===1&&n.tagName==='SCRIPT'){var sc=document.createElement('script');
-  for(var j=0;j<n.attributes.length;j++)sc.setAttribute(n.attributes[j].name,n.attributes[j].value);
+  for(var j=0;j<n.attributes.length;j++){if(n.attributes[j].name==='fetchpriority')continue;sc.setAttribute(n.attributes[j].name,n.attributes[j].value);}sc.async=true;
   var fin=false;var go=function(){if(!fin){fin=true;next();}};
   if(sc.src){sc.onload=go;sc.onerror=go;
    setTimeout(function(){if(!fin){sc.remove();go();}},4000);
@@ -165,23 +159,19 @@ function queueAd(slot){if(!slot||slot.dataset.adLoaded)return;slot.dataset.adLoa
  adQueue.push({nodes:[].slice.call(tpl.content.childNodes),parent:slot});tpl.remove();pumpAds();}
 function watchSlot(s){function check(){var f=s.querySelector('iframe,img,ins');
   var h=f?Math.max(f.offsetHeight||0,parseInt(f.getAttribute&&f.getAttribute('height'))||0):0;
-  if(h>10||s.scrollHeight>60){s.classList.add('filled');
-   var st=s.closest('.sticky-ad');if(st)st.classList.add('has-ad');return true;}return false;}
+  if(h>10||s.scrollHeight>60){s.classList.add('filled');return true;}return false;}
  if(check())return;
  var mo=new MutationObserver(function(){if(check())mo.disconnect();});
  mo.observe(s,{childList:true,subtree:true});
- setTimeout(function(){check();mo.disconnect();},20000);}
+ setTimeout(function(){check();mo.disconnect();},15000);}
 function initAds(){var slots=[].slice.call(document.querySelectorAll('.ad-slot'));
  slots.forEach(watchSlot);
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
    if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'200px 0px'});
   slots.forEach(function(s){if(!s.closest('#popup'))io.observe(s);});}
  else slots.forEach(function(s){if(!s.closest('#popup'))queueAd(s);});
- var sb=document.getElementById('social-bar-tpl');
- if(sb)setTimeout(function(){if(!sb.isConnected)return;
-  adQueue.push({nodes:[].slice.call(sb.content.childNodes),parent:document.body});
-  sb.remove();pumpAds();},10000);}
-afterLoad(initAds,1200);
+}
+afterLoad(initAds,800);
 // tabs
 document.querySelectorAll('.tabs').forEach(function(t){t.querySelectorAll('button').forEach(function(b){b.onclick=function(){
  t.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -191,8 +181,7 @@ afterLoad(function(){var side='right';try{side=localStorage.getItem('bnu-side')=
 var p=document.getElementById('popup');if(!p)return;var timer=null;
 function show(){queueAd(p.querySelector('.ad-slot'));p.style.left=side==='left'?'14px':'auto';p.style.right=side==='right'?'14px':'auto';p.style.display='block';clearTimeout(timer);timer=setTimeout(hide,12000);}
 function hide(){if(p.style.display==='none')return;p.style.display='none';side=side==='left'?'right':'left';clearTimeout(timer);timer=setTimeout(show,10000);}
-p.querySelector('.x').onclick=hide;timer=setTimeout(show,4000);},0);
-var sx=document.querySelector('.sticky-ad .sx');if(sx)sx.onclick=function(){document.querySelector('.sticky-ad').style.display='none';};
+p.querySelector('.x').onclick=hide;timer=setTimeout(show,6000);},0);
 `;
 function layout(title,desc,main,arts,active='সর্বশেষ',og='/banner.jpg'){
  const today=new Date().toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -216,8 +205,7 @@ function layout(title,desc,main,arts,active='সর্বশেষ',og='/banner.
 <div id="popup"><button class="x" aria-label="বন্ধ করুন">✕</button>
 <a class="promo" href="https://launchtrackerbd.com"><b>🚢 Launch Tracker BD</b><span>লঞ্চের লাইভ অবস্থান দেখুন</span></a>
 ${adSlot('popup')}</div>
-<div class="sticky-ad"><button class="sx" aria-label="বন্ধ করুন">✕</button>${adSlot('topBanner')}</div>
-<template id="social-bar-tpl">${adsCfg().socialBar||''}</template><script>${JS}</script></body></html>`;}
+<script>${JS}</script></body></html>`;}
 const rail=(arts)=>`<div class="rail"><div class="tabs"><button class="on" data-tab="latest">সর্বশেষ</button><button data-tab="most">সর্বাধিক পঠিত</button></div>
 <ol data-tab="latest">${arts.slice(0,6).map(a=>`<li><a href="/news/${esc(a.id)}/">${esc(a.headline)}</a></li>`).join('')}</ol>
 <ol data-tab="most" style="display:none">${[...arts].reverse().slice(0,6).map(a=>`<li><a href="/news/${esc(a.id)}/">${esc(a.headline)}</a></li>`).join('')}</ol></div>`;
@@ -228,7 +216,7 @@ const section=(cat,arts)=>{const items=arts.filter(a=>a.category===cat);if(!item
 <div class="cards">${items.slice(0,4).map(card).join('')}</div></section>`;};
 function home(arts){
  const [lead,...rest]=arts;
- let main=`<div class="hero"><section class="lead"><a href="/news/${esc(lead.id)}/">${thumb(lead)}</a>
+ let main=`<div class="hero"><section class="lead"><a href="/news/${esc(lead.id)}/">${thumb(lead,'',true)}</a>
 <div class="cat">${esc(lead.category)}</div><h1><a href="/news/${esc(lead.id)}/">${esc(lead.headline)}</a></h1>
 <p class="sum">${esc(lead.summary)}</p><div class="meta">${bnDate(lead.published)} · সূত্র: ${esc(lead.source||'')}</div></section>
 <section>${rest.slice(0,4).map(a=>`<div class="side-item"><a href="/news/${esc(a.id)}/">${thumb(a)}</a><div><div class="cat">${esc(a.category)}</div><h3><a href="/news/${esc(a.id)}/">${esc(a.headline)}</a></h3></div></div>`).join('')}</section>
@@ -246,7 +234,7 @@ function articlePage(a,arts){
 <div class="cat">${esc(a.category)}</div><h1>${esc(a.headline)}</h1><p class="standfirst">${esc(a.summary)}</p>
 <div class="byline"><span class="meta">Bangla News Update ডেস্ক · ${bnDate(a.published)}</span>
 <span class="share"><a href="https://www.facebook.com/sharer/sharer.php?u=" onclick="this.href+=encodeURIComponent(location.href)" target="_blank" rel="noopener">ফেসবুকে শেয়ার</a><a href="#" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);return false">লিংক কপি</a></span></div>
-${thumb(a)}<div class="caption">${esc(a.headline)} — ছবি: সংগৃহীত</div>
+${thumb(a,'',true)}<div class="caption">${esc(a.headline)} — ছবি: সংগৃহীত</div>
 <div class="body">${body}</div>${adSlot('topBanner')}
 <p class="meta">সূত্র: ${esc(a.source||'')}</p>
 <div class="tags"><a href="/category/${encodeURIComponent(a.category)}/">${esc(a.category)}</a><a href="/">বাংলা খবর</a><a href="/">আজকের খবর</a><a href="/">ব্রেকিং নিউজ</a></div>
