@@ -11,23 +11,35 @@ const articles = () => { try { return JSON.parse(fs.readFileSync(path.join(__dir
 const bnDate = d => new Date(d).toLocaleString('bn-BD',{timeZone:'Asia/Dhaka',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'});
 const adsCfg = () => { try { return JSON.parse(fs.readFileSync(path.join(__dirname,'data/ads.json'),'utf8')); } catch { return {}; } };
 let nativeUsed=false;
+// Large in-content slots (Adnan 17 Dec evening: denser + bigger banners):
+// native/large/inArticle/banner in-content kinds all use the responsive
+// native creative in a 300x250 box (see .ad-large CSS) instead of the
+// small 320x50 repeat banner. Masthead topBanner and popup unchanged.
 const adSlot = (kind='inArticle', cls='') => { const cfg=adsCfg(); let code=cfg[kind]||'';
-  // explicit alternating kinds for in-body slots (Adnan rule: ad every 5-6 lines)
-  if(kind==='native') code=cfg.inArticle||'';
-  if(kind==='banner') code=cfg.inArticleRepeat||cfg.topBanner||'';
-  if(kind==='inArticle'){ if(nativeUsed) code=cfg.inArticleRepeat||code; else nativeUsed=true; }
-  return `<div class="ad-slot ${cls}" data-ad-slot="${kind}"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl">${code}</template></div>`; };
-// Article body with an ad every ~5-6 lines (Adnan, 17 Dec 2026).
-// Paragraphs here are long (~250 chars = 7-8 mobile lines each), so
-// "every 2 paragraphs" gave an ad only every 14-16 lines. Instead split
-// into sentences and insert a slot after every ~170 chars of text
-// (~5-6 mobile lines), alternating native/banner. Slots stay in
-// <template> and load lazy after window load (see JS initAds);
-// empty slots collapse to 1px via .ad-slot CSS.
+  const large=['native','large','inArticle','banner'].includes(kind);
+  if(large) code=cfg.inArticle||code;
+  return `<div class="ad-slot ${large?'ad-large':''} ${cls}" data-ad-slot="${kind}"${large?' data-ad-size="300x250"':''}><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl">${code}</template></div>`; };
+// Article body with a LARGE ad every ~3-4 lines (Adnan, 17 Dec 2026
+// evening: "আরো ঘন ও বড় ব্যানার লাগবে", superseding 5-6 lines).
+// ~30 chars = 1 mobile line, so insert a 300x250 native slot after
+// every ~105 chars of text. Long sentences are clause/word split so
+// a single sentence cannot stretch the gap. Slots stay in <template>
+// and load lazy after window load (see JS initAds); empty slots
+// collapse to 1px via .ad-slot CSS, so load/scroll are never blocked.
 const bodyWithAds = (paras=[]) => {
   const segs=[];
   for(const p of paras){
-    const parts=String(p).match(/[^।?!]+[।?!]+["'’”)]*\s*|[^।?!]+$/g)||[String(p)];
+    const sentences=String(p).match(/[^।?!]+[।?!]+["'’”)]*\s*|[^।?!]+$/g)||[String(p)];
+    const parts=[];
+    for(const sent of sentences){
+      // clause-split, then hard word-split anything still >120 chars
+      for(const clause of sent.split(/(?<=[,;:])\s+/)){
+        let rest=clause.trim();
+        while(rest.length>120){ let cut=rest.lastIndexOf(' ',115); if(cut<60)cut=115;
+          parts.push(rest.slice(0,cut).trim()); rest=rest.slice(cut).trim(); }
+        if(rest)parts.push(rest);
+      }
+    }
     parts.forEach((s,i)=>segs.push({t:s.trim(),end:i===parts.length-1}));
   }
   let html='',buf='',chars=0,slot=0;
@@ -36,9 +48,9 @@ const bodyWithAds = (paras=[]) => {
     buf+=s.t+' '; chars+=s.t.length;
     if(s.end) flush();
     const remaining=segs.slice(i+1).reduce((n,x)=>n+x.t.length,0);
-    if(chars>=170 && remaining>=80){
+    if(chars>=105 && remaining>=40){
       flush();
-      html+=adSlot(slot%2===0?'native':'banner','in-body');
+      html+=adSlot('large','in-body');
       slot++; chars=0;
     }
   });
@@ -129,6 +141,10 @@ nav a:hover,nav a.active{background:var(--red-dark);color:#fff;border-bottom-col
 .ad-tag{display:none;position:absolute;top:0;left:0;background:rgba(0,0,0,.65);color:#fff;font-size:.68rem;padding:2px 7px;z-index:3;border-radius:0 0 4px 0}
 .ad-slot.filled .ad-tag{display:block}
 .ad-slot iframe,.ad-slot ins,.ad-slot img{max-width:100%!important}
+.ad-slot.ad-large{width:min(300px,100%)}
+.ad-slot.ad-large.filled{min-height:250px;display:flex;align-items:center;justify-content:center;margin:18px auto;background:#f7f7f7;border-radius:6px}
+.ad-slot.ad-large>div{width:100%}
+.ad-slot.in-body{clear:both}
 .art-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:34px;padding:24px 0}
 .art h1{font-family:'Noto Serif Bengali',serif;font-size:2.15rem;font-weight:800;line-height:1.35;margin:8px 0}
 .standfirst{font-size:1.12rem;line-height:1.75;color:#333;font-weight:500}
@@ -246,18 +262,18 @@ const card=a=>`<div class="card"><a href="/news/${esc(a.id)}/">${thumb(a)}</a><d
 <h3><a href="/news/${esc(a.id)}/">${esc(a.headline)}</a></h3><p>${esc(a.summary)}</p><div class="meta">${bnDate(a.published)}</div></div></div>`;
 const section=(cat,arts)=>{const items=arts.filter(a=>a.category===cat);if(!items.length)return'';
  return `<section class="sec"><div class="sec-head"><h2>${cat}</h2><a class="more" href="/category/${encodeURIComponent(cat)}/">সব খবর →</a></div>
-<div class="cards">${items.slice(0,4).map(card).join('')}</div></section>`;};
+<div class="cards">${items.slice(0,4).map(card).join('')}</div>${adSlot('large','section-ad')}</section>`;};
 function home(arts){
  const [lead,...rest]=arts;
  let main=`<div class="hero"><section class="lead"><a href="/news/${esc(lead.id)}/">${thumb(lead,'',true)}</a>
 <div class="cat">${esc(lead.category)}</div><h1><a href="/news/${esc(lead.id)}/">${esc(lead.headline)}</a></h1>
 <p class="sum">${esc(lead.summary)}</p><div class="meta">${bnDate(lead.published)} · সূত্র: ${esc(lead.source||'')}</div></section>
 <section>${rest.slice(0,4).map(a=>`<div class="side-item"><a href="/news/${esc(a.id)}/">${thumb(a)}</a><div><div class="cat">${esc(a.category)}</div><h3><a href="/news/${esc(a.id)}/">${esc(a.headline)}</a></h3></div></div>`).join('')}</section>
-<aside class="rail-col">${rail(arts)}${adSlot('inArticle')}</aside></div>${adSlot('topBanner')}`;
+<aside class="rail-col">${rail(arts)}${adSlot('large')}</aside></div>${adSlot('large','home-ad')}`;
  main+=section('বাংলাদেশ',arts);
  main+=`<section class="video-strip"><div class="sec-head"><h2>ভিডিও</h2><a class="more" href="https://www.facebook.com/bnu.banglanewsupdate">সব ভিডিও →</a></div>
 <div class="vids">${arts.slice(0,4).map(a=>`<div class="vid"><a href="/news/${esc(a.id)}/"><div class="thumb">${thumb(a)}<span class="play"><i>▶</i></span></div><h3>${esc(a.headline)}</h3></a></div>`).join('')}</div></section>`;
- main+=section('রাজনীতি',arts)+adSlot('topBanner')+section('অর্থ-বাণিজ্য',arts)+section('আন্তর্জাতিক',arts)+section('খেলা',arts)+section('বিনোদন',arts);
+ main+=section('রাজনীতি',arts)+section('অর্থ-বাণিজ্য',arts)+section('আন্তর্জাতিক',arts)+section('খেলা',arts)+section('বিনোদন',arts);
  // any category with items not covered above still shows via category pages; ensure all articles reachable
  return layout('Bangla News Update | বাংলা খবর — আজকের সর্বশেষ সংবাদ ও ব্রেকিং নিউজ','Bangla News Update — সারাদেশের সর্বশেষ বাংলা খবর, ব্রেকিং নিউজ, আজকের খবর, বাংলাদেশ ও বিশ্বের সংবাদ সবার আগে।',main,arts);}
 function articlePage(a,arts){
@@ -268,7 +284,7 @@ function articlePage(a,arts){
 <div class="byline"><span class="meta">Bangla News Update ডেস্ক · ${bnDate(a.published)}</span>
 <span class="share"><a href="https://www.facebook.com/sharer/sharer.php?u=" onclick="this.href+=encodeURIComponent(location.href)" target="_blank" rel="noopener">ফেসবুকে শেয়ার</a><a href="#" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);return false">লিংক কপি</a></span></div>
 ${thumb(a,'',true)}<div class="caption">${esc(a.headline)} — ছবি: সংগৃহীত</div>
-<div class="body">${body}</div>${adSlot('topBanner')}
+${adSlot('large','pre-body')}<div class="body">${body}</div>${adSlot('large','post-body')}
 <p class="meta">সূত্র: ${esc(a.source||'')}</p>
 <div class="tags"><a href="/category/${encodeURIComponent(a.category)}/">${esc(a.category)}</a><a href="/">বাংলা খবর</a><a href="/">আজকের খবর</a><a href="/">ব্রেকিং নিউজ</a></div>
 <section class="sec"><div class="sec-head"><h2>সংশ্লিষ্ট খবর</h2></div><div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">${related.map(card).join('')}</div></section>
@@ -277,7 +293,7 @@ ${thumb(a,'',true)}<div class="caption">${esc(a.headline)} — ছবি: সং
 function categoryPage(cat,arts){
  const items=cat==='সর্বশেষ'?arts:arts.filter(a=>a.category===cat);
  const main=`<section class="sec"><div class="sec-head"><h2>${esc(cat)}</h2></div>
-${items.length?`<div class="cards">${items.map(card).join('')}</div>`:'<p>এই বিভাগে এখনো খবর নেই। শীঘ্রই আসছে।</p>'}${adSlot()}</section>`;
+${items.length?`<div class="cards">${items.map((a,i)=>card(a)+((i+1)%4===0&&i+1<items.length?adSlot('large','cat-ad'):'' )).join('')}</div>`:'<p>এই বিভাগে এখনো খবর নেই। শীঘ্রই আসছে।</p>'}${adSlot('large')}</section>`;
  return layout(`${cat} | Bangla News Update | বাংলা খবর`,`${cat} বিভাগের সর্বশেষ বাংলা খবর — Bangla News Update`,main,arts,cat);}
 const server=http.createServer((req,res)=>{nativeUsed=false;
  const url=new URL(req.url,'http://x');const arts=articles();
