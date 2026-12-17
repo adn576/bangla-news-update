@@ -79,6 +79,13 @@ nav a:hover,nav a.active{background:var(--red-dark);color:#fff;border-bottom-col
 .play i{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
 .vid h3{color:#fff;font-size:1rem;line-height:1.55;margin:8px 0}
 .ad-slot{position:relative;text-align:center;margin:0 auto;max-width:100%;min-height:1px;overflow:hidden}
+/* Unfilled slots take NO visible space: clipped to 1px until a real
+   creative is detected (slotFilled), then .filled expands. The ad
+   iframe inside keeps its own 300x250/320x50 viewport and loads
+   normally; only the page layout gap is removed. (17 Dec browser
+   check: blank 250px gaps were still visible while loading/unfilled.) */
+.ad-slot:not(.filled){height:1px!important;min-height:1px!important;margin-top:0!important;margin-bottom:0!important;overflow:hidden}
+#popup .ad-slot:not(.filled){height:auto!important}
 .ad-slot.filled{height:auto;margin:14px auto;overflow:visible}
 .ad-tag{display:none;position:absolute;top:0;left:0;background:rgba(0,0,0,.65);color:#fff;font-size:.68rem;padding:2px 7px;z-index:3;border-radius:0 0 4px 0}
 .ad-slot.filled .ad-tag{display:block}
@@ -152,10 +159,15 @@ nav .in{flex:1 1 auto;min-width:0}
 .social-ic svg{width:18px;height:18px;fill:#fff}
 .topbar .social-ic{width:24px;height:24px}.topbar .social-ic svg{width:14px;height:14px}
 .topbar-right{display:flex;align-items:center;gap:10px}
-nav .more{position:relative}
-nav .more summary{color:#fff;padding:10px 14px;font-weight:600;font-size:1rem;white-space:nowrap;cursor:pointer;list-style:none}
+/* আরও is pinned OUTSIDE the horizontally scrolling nav strip (flex:none,
+   beside the search button) so it is always visible on mobile — inside
+   the strip it sat at x~626 on a 390px phone, i.e. invisible until the
+   strip was scrolled sideways (17 Dec browser check). */
+nav .more{position:relative;flex:0 0 auto;display:flex;align-items:stretch;background:var(--red)}
+nav .more summary{color:#fff;padding:10px 14px;font-weight:600;font-size:1rem;white-space:nowrap;cursor:pointer;list-style:none;display:flex;align-items:center}
 nav .more summary::-webkit-details-marker{display:none}
-nav .more .drop{position:fixed;top:48px;right:12px;background:#fff;min-width:190px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:60;border-radius:0 0 8px 8px;overflow:hidden}
+nav .more[open] summary,nav .more summary:hover{background:var(--red-dark)}
+nav .more .drop{position:fixed;top:48px;right:12px;background:#fff;min-width:190px;max-height:calc(100dvh - 64px);overflow-y:auto;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:200;border-radius:0 0 8px 8px}
 nav .more .drop a{display:block;color:var(--ink);border-bottom:1px solid var(--line)}
 nav .more .drop a:hover{background:var(--soft);color:var(--red-dark)}
 .font-ctl{display:inline-flex;align-items:center;gap:4px;margin-left:8px}
@@ -182,9 +194,9 @@ footer .flinks a:hover{color:#fff}
 <header class="wrap masthead"><div class="logo-row"><a href="/bangla-news-update/"><img src="/bangla-news-update/logo.png" alt="Bangla News Update" width="64" height="64" fetchpriority="high"></a>
 <div><div class="logo"><a href="/bangla-news-update/">Bangla News <span>Update</span></a></div><div class="tagline">বাংলা খবর, সবার আগে — সারাদেশের সর্বশেষ সংবাদ</div></div></div>
 <div class="mast-ad"><div class="ad-slot  " data-ad-slot="topBanner"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script>atOptions={'key':'af3571e4f111c5bc1d9e1691e670ecb9','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync="false" src="https://bauval.org/22/af3571e4f111c5bc1d9e1691e670ecb9"></script></template></div></div></header>
-<nav aria-label="বিভাগ"><div class="in"><a class="" href="/bangla-news-update/category/%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%B6%E0%A7%87%E0%A6%B7/">সর্বশেষ</a><a class="" href="/bangla-news-update/category/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6/">বাংলাদেশ</a><a class="" href="/bangla-news-update/category/%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF/">রাজনীতি</a><a class="" href="/bangla-news-update/category/%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A6%95/">আন্তর্জাতিক</a><a class="" href="/bangla-news-update/category/%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A5-%E0%A6%AC%E0%A6%BE%E0%A6%A3%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%AF/">অর্থ-বাণিজ্য</a><a class="" href="/bangla-news-update/category/%E0%A6%AC%E0%A6%BF%E0%A6%A8%E0%A7%8B%E0%A6%A6%E0%A6%A8/">বিনোদন</a><a class="" href="/bangla-news-update/category/%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE/">খেলা</a><a class="active" href="/bangla-news-update/video/">ভিডিও</a><details class="more"><summary aria-haspopup="true">আরও ▾</summary><div class="drop"><a class="" href="/bangla-news-update/category/%E0%A6%A7%E0%A6%B0%E0%A7%8D%E0%A6%AE/">ধর্ম</a><a class="" href="/bangla-news-update/category/%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%AB%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%87%E0%A6%B2/">লাইফস্টাইল</a><a class="" href="/bangla-news-update/category/%E0%A6%B6%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE/">শিক্ষা</a><a href="/bangla-news-update/about/">আমাদের সম্পর্কে</a><a href="/bangla-news-update/privacy/">গোপনীয়তা নীতি</a><a href="/bangla-news-update/contact/">যোগাযোগ</a></div></details></div><button class="search-btn" type="button" aria-label="খবর খুঁজুন" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg><span>খুঁজুন</span></button></nav>
+<nav aria-label="বিভাগ"><div class="in"><a class="" href="/bangla-news-update/category/%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%B6%E0%A7%87%E0%A6%B7/">সর্বশেষ</a><a class="" href="/bangla-news-update/category/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6/">বাংলাদেশ</a><a class="" href="/bangla-news-update/category/%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF/">রাজনীতি</a><a class="" href="/bangla-news-update/category/%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A6%95/">আন্তর্জাতিক</a><a class="" href="/bangla-news-update/category/%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A5-%E0%A6%AC%E0%A6%BE%E0%A6%A3%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%AF/">অর্থ-বাণিজ্য</a><a class="" href="/bangla-news-update/category/%E0%A6%AC%E0%A6%BF%E0%A6%A8%E0%A7%8B%E0%A6%A6%E0%A6%A8/">বিনোদন</a><a class="" href="/bangla-news-update/category/%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE/">খেলা</a><a class="active" href="/bangla-news-update/video/">ভিডিও</a></div><details class="more"><summary aria-haspopup="true">আরও ▾</summary><div class="drop"><a class="" href="/bangla-news-update/category/%E0%A6%A7%E0%A6%B0%E0%A7%8D%E0%A6%AE/">ধর্ম</a><a class="" href="/bangla-news-update/category/%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%AB%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%87%E0%A6%B2/">লাইফস্টাইল</a><a class="" href="/bangla-news-update/category/%E0%A6%B6%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE/">শিক্ষা</a><a href="/bangla-news-update/about/">আমাদের সম্পর্কে</a><a href="/bangla-news-update/privacy/">গোপনীয়তা নীতি</a><a href="/bangla-news-update/contact/">যোগাযোগ</a></div></details><button class="search-btn" type="button" aria-label="খবর খুঁজুন" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg><span>খুঁজুন</span></button></nav>
 <div id="searchPanel" role="dialog" aria-modal="true" aria-label="খবর খুঁজুন"><div class="search-sheet"><div class="search-head"><form action="/bangla-news-update/search/" method="get" role="search"><input type="search" name="q" placeholder="খবর খুঁজুন… যেমন: ঢাকা" aria-label="খবর খুঁজুন" autocomplete="off"><button class="go" type="submit">খুঁজুন</button></form><button class="search-close" type="button" aria-label="বন্ধ করুন">✕</button></div><div class="search-meta"></div><div class="search-results"></div></div></div>
-<div class="ticker"><span class="lab">সর্বশেষ</span><div class="view"><div class="track"><span><a href="/bangla-news-update/news/dmp-421-arrested-dhaka/"><b>●</b> ‘দুই দিনে গ্রেপ্তার ৮৪৮’ — রাজধানীতে ডিএমপির বড় অভিযান</a><a href="/bangla-news-update/news/pakistan-family-10-killed-canal/"><b>●</b> ‘গ্রামের বাড়ি যাওয়া হলো না’ — খালে গাড়ি পড়ে একই পরিবারের ১০ জনের মৃত্যু</a><a href="/bangla-news-update/news/measles-3-more-deaths-885/"><b>●</b> ‘আরও ৩ শিশুর মৃত্যু’ — এক দিনে হামে আক্রান্ত ৮৮৫</a><a href="/bangla-news-update/news/fazlur-rahman-arms-occupation/"><b>●</b> ‘বাংলাদেশ দখলের চেষ্টা হলে অস্ত্র ধরব’ — ফজলুর রহমান</a><a href="/bangla-news-update/news/fugitive-al-leaders-irritation-india/"><b>●</b> ‘ভারতের কাছেও বিরক্তিকর’ — পলাতক আ.লীগ নেতাদের নিয়ে পররাষ্ট্র প্রতিমন্ত্রী</a><a href="/bangla-news-update/news/primary-teacher-50k-recruitment/"><b>●</b> ‘নিয়োগ পাচ্ছেন ৫০ হাজার শিক্ষক’ — পদোন্নতি পাচ্ছেন আরও ৩৬ হাজার</a></span><span aria-hidden="true"><a tabindex="-1" href="/bangla-news-update/news/dmp-421-arrested-dhaka/"><b>●</b> ‘দুই দিনে গ্রেপ্তার ৮৪৮’ — রাজধানীতে ডিএমপির বড় অভিযান</a><a tabindex="-1" href="/bangla-news-update/news/pakistan-family-10-killed-canal/"><b>●</b> ‘গ্রামের বাড়ি যাওয়া হলো না’ — খালে গাড়ি পড়ে একই পরিবারের ১০ জনের মৃত্যু</a><a tabindex="-1" href="/bangla-news-update/news/measles-3-more-deaths-885/"><b>●</b> ‘আরও ৩ শিশুর মৃত্যু’ — এক দিনে হামে আক্রান্ত ৮৮৫</a><a tabindex="-1" href="/bangla-news-update/news/fazlur-rahman-arms-occupation/"><b>●</b> ‘বাংলাদেশ দখলের চেষ্টা হলে অস্ত্র ধরব’ — ফজলুর রহমান</a><a tabindex="-1" href="/bangla-news-update/news/fugitive-al-leaders-irritation-india/"><b>●</b> ‘ভারতের কাছেও বিরক্তিকর’ — পলাতক আ.লীগ নেতাদের নিয়ে পররাষ্ট্র প্রতিমন্ত্রী</a><a tabindex="-1" href="/bangla-news-update/news/primary-teacher-50k-recruitment/"><b>●</b> ‘নিয়োগ পাচ্ছেন ৫০ হাজার শিক্ষক’ — পদোন্নতি পাচ্ছেন আরও ৩৬ হাজার</a></span></div></div></div>
+<div class="ticker"><span class="lab">সর্বশেষ</span><div class="view"><div class="track"><span><a href="/bangla-news-update/news/knf-nathan-bom-39-cases/"><b>●</b> ‘নাথান বমসহ আসামি ৩৯’ — সেনা-বিজিবি হত্যায় দুই মামলা</a><a href="/bangla-news-update/news/channel-i-media-cup-champion/"><b>●</b> ‘অপরাজিত চ্যাম্পিয়ন চ্যানেল আই’ — আল-আমিনের গোলে ৫০ লাখ</a><a href="/bangla-news-update/news/karnaphuli-bnp-salute-protocol/"><b>●</b> ‘আমিই প্রধান অতিথি’ — মঞ্চে উঠে সালাম নিলেন বিএনপি নেতা</a><a href="/bangla-news-update/news/loan-app-blackmail-trap/"><b>●</b> ‘ছবি ছড়িয়ে দেওয়ার ভয়’ — লোন অ্যাপে ব্ল্যাকমেইলের ফাঁদ</a><a href="/bangla-news-update/news/road-deaths-10-demra/"><b>●</b> ‘পথচারী বাঁচাতে গিয়ে ছিটকে পড়লেন বাবা-ছেলে’ — সড়কে নিহত ১০</a><a href="/bangla-news-update/news/bhaluka-bank-guard-body/"><b>●</b> ‘তালা কেটে উদ্ধার মরদেহ’ — ব্যাংকের ভেতরে প্রহরীর লাশ</a></span><span aria-hidden="true"><a tabindex="-1" href="/bangla-news-update/news/knf-nathan-bom-39-cases/"><b>●</b> ‘নাথান বমসহ আসামি ৩৯’ — সেনা-বিজিবি হত্যায় দুই মামলা</a><a tabindex="-1" href="/bangla-news-update/news/channel-i-media-cup-champion/"><b>●</b> ‘অপরাজিত চ্যাম্পিয়ন চ্যানেল আই’ — আল-আমিনের গোলে ৫০ লাখ</a><a tabindex="-1" href="/bangla-news-update/news/karnaphuli-bnp-salute-protocol/"><b>●</b> ‘আমিই প্রধান অতিথি’ — মঞ্চে উঠে সালাম নিলেন বিএনপি নেতা</a><a tabindex="-1" href="/bangla-news-update/news/loan-app-blackmail-trap/"><b>●</b> ‘ছবি ছড়িয়ে দেওয়ার ভয়’ — লোন অ্যাপে ব্ল্যাকমেইলের ফাঁদ</a><a tabindex="-1" href="/bangla-news-update/news/road-deaths-10-demra/"><b>●</b> ‘পথচারী বাঁচাতে গিয়ে ছিটকে পড়লেন বাবা-ছেলে’ — সড়কে নিহত ১০</a><a tabindex="-1" href="/bangla-news-update/news/bhaluka-bank-guard-body/"><b>●</b> ‘তালা কেটে উদ্ধার মরদেহ’ — ব্যাংকের ভেতরে প্রহরীর লাশ</a></span></div></div></div>
 <main class="wrap" id="main"><section class="sec"><div class="sec-head"><h1>ভিডিও</h1><a class="more" href="https://www.facebook.com/bnu.banglanewsupdate/reels" target="_blank" rel="noopener noreferrer">ফেসবুকে রিলস →</a></div>
 <div class="vids" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="vid" style="color:var(--ink)"><video controls preload="none" playsinline poster="/bangla-news-update/images/nahid-rana-ipl-record.jpg" src="/bangla-news-update/videos/nahid-rana.mp4"></video><h3 style="color:var(--ink)"><a href="/bangla-news-update/news/nahid-rana-ipl-record/">‘১৫ কোটি রুপি!’ — আইপিএলে সবচেয়ে দামি বাংলাদেশি নাহিদ রানা</a></h3><div class="meta">১৭ ডিসেম্বর, ২০২৬ এ ৬:২৪ PM</div></div></div>
 <div class="ad-slot ad-large " data-ad-slot="large" data-ad-size="300x250"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e631d807c2e4256f81a3611184c3353e"></script><div id="container-e631d807c2e4256f81a3611184c3353e"></div></template></div></section></main>
@@ -230,10 +242,27 @@ function queueAd(slot){if(!slot||slot.dataset.adLoaded)return;slot.dataset.adLoa
  adQueue.push(slot);pumpAds();}
 function slotFilled(s){var f=s.querySelector('iframe.ad-frame');if(!f)return false;
  try{var d=f.contentDocument;if(!d||!d.body)return false;
-  var els=d.body.querySelectorAll('img,iframe,ins,a,video');
-  for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();
-   if(r.width>40&&r.height>20)return true;}
-  return d.body.innerText.trim().length>12;}catch(e){return false;}}
+  // Real creative only. Adsterra's no-fill placeholder (empty container,
+  // "Advertisement" label, ad-choices icon, blank nested frame) used to
+  // pass the old any-element/innerText test, marking blank slots
+  // .filled so they never collapsed (17 Dec browser check).
+  var imgs=d.body.querySelectorAll('img');
+  for(var i=0;i<imgs.length;i++){var r=imgs[i].getBoundingClientRect();
+   if(imgs[i].naturalWidth>20&&r.width>40&&r.height>20)return true;}
+  var links=d.body.querySelectorAll('a[href]');
+  for(var j=0;j<links.length;j++){var lr=links[j].getBoundingClientRect();
+   if((links[j].innerText||'').trim().length>=18&&lr.width>40&&lr.height>16)return true;}
+  var vids=d.body.querySelectorAll('video');
+  for(var k=0;k<vids.length;k++){var vr=vids[k].getBoundingClientRect();
+   if(vr.width>40&&vr.height>20)return true;}
+  // 320x50 banner format (masthead only, not ad-large): the creative is
+  // a cross-origin nested iframe whose contents cannot be inspected;
+  // its presence at banner size is the fill signal.
+  if(!s.classList.contains('ad-large')&&!s.closest('#popup')){
+   var frames=d.body.querySelectorAll('iframe');
+   for(var m=0;m<frames.length;m++){var fr=frames[m].getBoundingClientRect();
+    if(fr.width>=300&&fr.height>=40&&fr.height<=70)return true;}}
+  return false;}catch(e){return false;}}
 function watchSlot(s){var tries=0;
  (function check(){if(slotFilled(s)){s.classList.add('filled');s.classList.remove('ad-empty');return;}
   if(++tries<20){setTimeout(check,500);return;}
@@ -372,9 +401,13 @@ function bnuRender(box,meta,results,q){
  var drop=d.querySelector('.drop'),sum=d.querySelector('summary');
  function place(){var r=sum.getBoundingClientRect();
   drop.style.top=(r.bottom+2)+'px';
+  drop.style.left='auto';
   drop.style.right=Math.max(8,window.innerWidth-r.right)+'px';}
  d.addEventListener('toggle',function(){if(d.open)place();});
+ sum.addEventListener('click',function(){setTimeout(function(){if(d.open)place();},0);});
  window.addEventListener('resize',function(){if(d.open)place();});
+ // nav is sticky: keep the fixed dropdown glued under আরও while scrolling
+ window.addEventListener('scroll',function(){if(d.open)place();},{passive:true});
  document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')d.open=false;});})();
 // Copy-link with visible toast confirmation (+ fallback for old browsers)
