@@ -163,14 +163,13 @@ footer .logo{color:#fff;font-size:1.7rem}
 footer nav2{display:block}
 footer .fnav{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}
 footer .fnav a{color:#ddd;font-weight:600}
-#popup{touch-action:pan-y;position:fixed;bottom:96px;width:min(300px,78vw);height:min(250px,65vw);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.4);z-index:999;display:none;overflow:hidden;background:linear-gradient(135deg,#d92323,#7a0d12);color:#fff}
+#popup{touch-action:pan-y;position:fixed;bottom:96px;width:min(300px,78vw);height:min(250px,65vw);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.4);z-index:999;display:none;overflow:hidden;background:#fff;color:#fff}
 #popup .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:15px;cursor:pointer;z-index:10}
-#popup .promo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:14px}
-#popup .promo b{font-family:'Noto Serif Bengali',serif;font-size:1.25rem}
-#popup .promo span{font-size:.85rem;opacity:.92}
-#popup .ad-slot{position:absolute;inset:0;margin:0;min-height:0;height:auto;touch-action:pan-y;pointer-events:none}
-#popup .ad-slot.filled{margin:0;background:transparent;pointer-events:auto;display:flex;align-items:center;justify-content:center}
+#popup .ad-slot{position:absolute;inset:0;margin:0;min-height:0;height:auto;touch-action:pan-y}
+#popup .ad-slot.filled{margin:0;background:#fff;display:flex;align-items:center;justify-content:center}
 #popup .ad-slot iframe{width:100%;height:100%;border:0}
+.ad-frame{border:0;display:block;margin:0 auto;max-width:100%;background:transparent}
+.vid video{width:100%;aspect-ratio:16/9;display:block;border-radius:8px;background:#000;object-fit:cover}
 @media(max-width:1020px){.hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.rail-col{grid-column:1/-1}.cards,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.art-grid{grid-template-columns:1fr}.rail-sticky{position:static}}
 @media(max-width:640px){.masthead{flex-direction:column;align-items:flex-start;gap:10px}.logo{font-size:1.55rem}.logo-row img{height:48px;width:48px}.hero{grid-template-columns:1fr}.lead h1{font-size:1.55rem}.art h1{font-size:1.6rem}
 .cards{grid-template-columns:1fr}.card{display:flex;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}.card .ph{width:128px;height:86px;aspect-ratio:auto;flex:none}.card p{display:none}.card .ph-logo{font-size:1.2rem}
@@ -190,37 +189,54 @@ function afterLoad(fn,delay){var run=function(){setTimeout(fn,delay||0);};
 // load event itself, which is exactly the hang Adnan reported 17 Dec.
 document.addEventListener('visibilitychange',function(){
  document.body.classList.toggle('tab-hidden',document.hidden);});
+// Each ad slot runs in its OWN iframe (srcdoc isolation). Adsterra warns
+// the same Native code more than once per page conflicts (duplicate
+// container id) — that left the popup and most in-article slots empty
+// (Adnan report 17 Dec). Isolated frames give every slot its own
+// document/container/atOptions, so top, in-article and popup can all fill.
 var adQueue=[],adBusy=false;
-function runNodes(nodes,parent,done){var i=0;function next(){if(i>=nodes.length)return done&&done();
- var n=nodes[i++];if(n.nodeType===1&&n.tagName==='SCRIPT'){var sc=document.createElement('script');
-  for(var j=0;j<n.attributes.length;j++){if(n.attributes[j].name==='fetchpriority')continue;sc.setAttribute(n.attributes[j].name,n.attributes[j].value);}sc.async=true;
-  var fin=false;var go=function(){if(!fin){fin=true;next();}};
-  if(sc.src){sc.onload=go;sc.onerror=go;
-   setTimeout(function(){if(!fin){sc.remove();go();}},4000);
-   parent.appendChild(sc);}
-  else{sc.textContent=n.textContent;parent.appendChild(sc);next();}}
- else{parent.appendChild(n.cloneNode(true));next();}}next();}
-function pumpAds(){if(adBusy||!adQueue.length)return;adBusy=true;var job=adQueue.shift();
- runNodes(job.nodes,job.parent,function(){adBusy=false;setTimeout(pumpAds,250);});}
+function pumpAds(){if(adBusy||!adQueue.length)return;adBusy=true;var slot=adQueue.shift();
+ var tpl=slot.querySelector('template.ad-tpl');
+ if(!tpl){adBusy=false;return pumpAds();}
+ var code=tpl.innerHTML;tpl.remove();
+ var large=slot.classList.contains('ad-large')||!!slot.closest('#popup');
+ var f=document.createElement('iframe');f.className='ad-frame';f.title='বিজ্ঞাপন';
+ f.setAttribute('scrolling','no');f.width=large?300:320;f.height=large?250:50;
+ f.style.width=(large?300:320)+'px';f.style.height=(large?250:50)+'px';
+ f.srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;font-family:sans-serif}img,iframe,ins{max-width:100%!important}</style></head><body>'+code+'</body></html>';
+ slot.appendChild(f);watchSlot(slot);
+ setTimeout(function(){adBusy=false;pumpAds();},700);}
 function queueAd(slot){if(!slot||slot.dataset.adLoaded)return;slot.dataset.adLoaded='1';
- var tpl=slot.querySelector('template.ad-tpl');if(!tpl)return;
- adQueue.push({nodes:[].slice.call(tpl.content.childNodes),parent:slot});tpl.remove();pumpAds();}
-function watchSlot(s){function check(){var f=s.querySelector('iframe,img,ins');
-  var h=f?Math.max(f.offsetHeight||0,parseInt(f.getAttribute&&f.getAttribute('height'))||0):0;
-  if(h>10||s.scrollHeight>60){s.classList.add('filled');return true;}return false;}
- if(check())return;
- var mo=new MutationObserver(function(){if(check())mo.disconnect();});
- mo.observe(s,{childList:true,subtree:true});
- setTimeout(function(){check();mo.disconnect();},15000);}
+ adQueue.push(slot);pumpAds();}
+function slotFilled(s){var f=s.querySelector('iframe.ad-frame');if(!f)return false;
+ try{var d=f.contentDocument;if(!d||!d.body)return false;
+  var els=d.body.querySelectorAll('img,iframe,ins,a,video');
+  for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();
+   if(r.width>40&&r.height>20)return true;}
+  return d.body.innerText.trim().length>12;}catch(e){return false;}}
+function watchSlot(s){var tries=0;
+ (function check(){if(slotFilled(s)){s.classList.add('filled');return;}
+  if(++tries<40)setTimeout(check,500);})();}
 function initAds(){var slots=[].slice.call(document.querySelectorAll('.ad-slot'));
- slots.forEach(watchSlot);
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
-   if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'200px 0px'});
+   if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'300px 0px'});
   slots.forEach(function(s){if(!s.closest('#popup'))io.observe(s);});}
  else slots.forEach(function(s){if(!s.closest('#popup'))queueAd(s);});
+ // popup ad loads first, ahead of the show timer
+ var pp=document.querySelector('#popup .ad-slot');if(pp)queueAd(pp);
 }
-afterLoad(initAds,800);
-afterLoad(function(){var t=document.querySelector('template.social-tpl');if(t){var d=document.createElement('div');d.innerHTML=t.innerHTML;document.body.appendChild(d);[].slice.call(d.querySelectorAll('script')).forEach(function(o){var sc=document.createElement('script');for(var j=0;j<o.attributes.length;j++)sc.setAttribute(o.attributes[j].name,o.attributes[j].value);sc.textContent=o.textContent;o.replaceWith(sc);});}},3000);
+afterLoad(initAds,500);
+// Gift / Social Bar: append the script directly to <body> after load.
+// (InnerHTML template cloning could leave it inert; Adnan wants the gift
+// popup kept — 17 Dec.) Adsterra may still frequency-cap how often the
+// gift actually appears for a given visitor.
+afterLoad(function(){if(window.__bnuSocial)return;window.__bnuSocial=1;
+ var t=document.querySelector('template.social-tpl');if(!t)return;
+ var holder=document.createElement('div');holder.innerHTML=t.innerHTML;t.remove();
+ [].slice.call(holder.querySelectorAll('script')).forEach(function(o){
+  var sc=document.createElement('script');
+  for(var j=0;j<o.attributes.length;j++)sc.setAttribute(o.attributes[j].name,o.attributes[j].value);
+  sc.async=true;sc.textContent=o.textContent;document.body.appendChild(sc);});},1200);
 // tabs
 document.querySelectorAll('.tabs').forEach(function(t){t.querySelectorAll('button').forEach(function(b){b.onclick=function(){
  t.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -228,7 +244,12 @@ document.querySelectorAll('.tabs').forEach(function(t){t.querySelectorAll('butto
 // popup: starts after load; 12s show, 10s gap, alternate sides, instant X, no bars
 afterLoad(function(){var side='right';try{side=localStorage.getItem('bnu-side')==='left'?'right':'left';localStorage.setItem('bnu-side',side);}catch(e){}
 var p=document.getElementById('popup');if(!p)return;var timer=null;
-function show(){queueAd(p.querySelector('.ad-slot'));p.style.left=side==='left'?'14px':'auto';p.style.right=side==='right'?'14px':'auto';p.style.display='block';clearTimeout(timer);timer=setTimeout(hide,12000);}
+function show(){var slot=p.querySelector('.ad-slot');queueAd(slot);
+ // Big ad only: never show an empty box or any house/promo card.
+ // If Adsterra has not filled yet, stay hidden and retry next cycle.
+ if(!slot.classList.contains('filled')&&!slotFilled(slot)){clearTimeout(timer);timer=setTimeout(show,10000);return;}
+ slot.classList.add('filled');
+ p.style.left=side==='left'?'14px':'auto';p.style.right=side==='right'?'14px':'auto';p.style.display='block';clearTimeout(timer);timer=setTimeout(hide,12000);}
 function hide(){if(p.style.display==='none')return;p.style.display='none';side=side==='left'?'right':'left';clearTimeout(timer);timer=setTimeout(show,10000);}
 p.querySelector('.x').onclick=hide;timer=setTimeout(show,6000);},0);
 `;
@@ -251,9 +272,7 @@ function layout(title,desc,main,arts,active='সর্বশেষ',og='/banner.
 <p style="max-width:640px;line-height:1.8">সারাদেশের সর্বশেষ বাংলা খবর, ব্রেকিং নিউজ ও আপডেট সবার আগে। বাংলাদেশ ও বিশ্বের খবর প্রতিদিন।</p>
 <div class="fnav">${CATS.map(c=>`<a href="/category/${encodeURIComponent(c)}/">${c}</a>`).join('')}<a href="https://www.facebook.com/bnu.banglanewsupdate">ফেসবুক পেজ</a></div>
 <div>© ${new Date().toLocaleDateString('bn-BD',{year:'numeric'})} Bangla News Update · সম্পাদক: আদনান হাসান</div></div></footer>
-<div id="popup"><button class="x" aria-label="বন্ধ করুন">✕</button>
-<a class="promo" href="https://launchtrackerbd.com"><b>🚢 Launch Tracker BD</b><span>লঞ্চের লাইভ অবস্থান দেখুন</span></a>
-${adSlot('popup')}</div>
+<div id="popup"><button class="x" aria-label="বন্ধ করুন">✕</button>${adSlot('popup')}</div>
 ${adsCfg().socialBar?`<template class="social-tpl">${adsCfg().socialBar}</template>`:''}<script>${JS}</script></body></html>`;}
 const rail=(arts)=>`<div class="rail"><div class="tabs"><button class="on" data-tab="latest">সর্বশেষ</button><button data-tab="most">সর্বাধিক পঠিত</button></div>
 <ol data-tab="latest">${arts.slice(0,6).map(a=>`<li><a href="/news/${esc(a.id)}/">${esc(a.headline)}</a></li>`).join('')}</ol>
@@ -271,8 +290,14 @@ function home(arts){
 <section>${rest.slice(0,4).map(a=>`<div class="side-item"><a href="/news/${esc(a.id)}/">${thumb(a)}</a><div><div class="cat">${esc(a.category)}</div><h3><a href="/news/${esc(a.id)}/">${esc(a.headline)}</a></h3></div></div>`).join('')}</section>
 <aside class="rail-col">${rail(arts)}${adSlot('large')}</aside></div>${adSlot('large','home-ad')}`;
  main+=section('বাংলাদেশ',arts);
- main+=`<section class="video-strip"><div class="sec-head"><h2>ভিডিও</h2><a class="more" href="https://www.facebook.com/bnu.banglanewsupdate">সব ভিডিও →</a></div>
-<div class="vids">${arts.slice(0,4).map(a=>`<div class="vid"><a href="/news/${esc(a.id)}/"><div class="thumb">${thumb(a)}<span class="play"><i>▶</i></span></div><h3>${esc(a.headline)}</h3></a></div>`).join('')}</div></section>`;
+ // Real video only: embed an actual posted news video; other cards are
+ // plain article links with NO fake play button (Adnan report 17 Dec).
+ const vidArt=arts.find(a=>a.video)||arts.find(a=>a.id==='nahid-rana-ipl-record');
+ const vidSrc=vidArt?(vidArt.video||'/videos/nahid-rana.mp4'):'';
+ const vidCards=arts.filter(a=>!vidArt||a.id!==vidArt.id).slice(0,3)
+  .map(a=>`<div class="vid"><a href="/news/${esc(a.id)}/"><div class="thumb">${thumb(a)}</div><h3>${esc(a.headline)}</h3></a></div>`).join('');
+ main+=`<section class="video-strip"><div class="sec-head"><h2>ভিডিও</h2><a class="more" href="https://www.facebook.com/bnu.banglanewsupdate/reels">সব ভিডিও →</a></div>
+<div class="vids">${vidArt?`<div class="vid"><video controls preload="none" playsinline poster="${esc(vidArt.image||'')}" src="${esc(vidSrc)}"></video><h3><a href="/news/${esc(vidArt.id)}/">${esc(vidArt.headline)}</a></h3></div>`:''}${vidCards}</div></section>`;
  main+=section('রাজনীতি',arts)+section('অর্থ-বাণিজ্য',arts)+section('আন্তর্জাতিক',arts)+section('খেলা',arts)+section('বিনোদন',arts);
  // any category with items not covered above still shows via category pages; ensure all articles reachable
  return layout('Bangla News Update | বাংলা খবর — আজকের সর্বশেষ সংবাদ ও ব্রেকিং নিউজ','Bangla News Update — সারাদেশের সর্বশেষ বাংলা খবর, ব্রেকিং নিউজ, আজকের খবর, বাংলাদেশ ও বিশ্বের সংবাদ সবার আগে।',main,arts);}
@@ -300,6 +325,8 @@ const server=http.createServer((req,res)=>{nativeUsed=false;
  const send=(html,code=200)=>{res.writeHead(code,{'Content-Type':'text/html; charset=utf-8'});res.end(html);};
  if(url.pathname.startsWith('/images/')){const f=path.join(__dirname,'public',url.pathname.slice(1));
   if(fs.existsSync(f)&&f.startsWith(path.join(__dirname,'public','images'))){res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'public,max-age=86400'});return res.end(fs.readFileSync(f));}res.writeHead(404);return res.end('not found');}
+ if(url.pathname.startsWith('/videos/')){const f=path.join(__dirname,'public',url.pathname.slice(1));
+  if(fs.existsSync(f)&&f.startsWith(path.join(__dirname,'public','videos'))){res.writeHead(200,{'Content-Type':'video/mp4','Cache-Control':'public,max-age=86400'});return res.end(fs.readFileSync(f));}res.writeHead(404);return res.end('not found');}
  if(url.pathname==='/logo.png'||url.pathname==='/banner.png'||url.pathname==='/banner.jpg'){const f=path.join(__dirname,'public',url.pathname.slice(1));
   if(fs.existsSync(f)){res.writeHead(200,{'Content-Type':url.pathname.endsWith('.jpg')?'image/jpeg':'image/png','Cache-Control':'public,max-age=86400'});return res.end(fs.readFileSync(f));}}
  if(url.pathname==='/robots.txt'){res.writeHead(200,{'Content-Type':'text/plain'});return res.end('User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n');}
