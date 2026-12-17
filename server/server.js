@@ -12,8 +12,39 @@ const bnDate = d => new Date(d).toLocaleString('bn-BD',{timeZone:'Asia/Dhaka',da
 const adsCfg = () => { try { return JSON.parse(fs.readFileSync(path.join(__dirname,'data/ads.json'),'utf8')); } catch { return {}; } };
 let nativeUsed=false;
 const adSlot = (kind='inArticle', cls='') => { const cfg=adsCfg(); let code=cfg[kind]||'';
+  // explicit alternating kinds for in-body slots (Adnan rule: ad every 5-6 lines)
+  if(kind==='native') code=cfg.inArticle||'';
+  if(kind==='banner') code=cfg.inArticleRepeat||cfg.topBanner||'';
   if(kind==='inArticle'){ if(nativeUsed) code=cfg.inArticleRepeat||code; else nativeUsed=true; }
   return `<div class="ad-slot ${cls}" data-ad-slot="${kind}"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl">${code}</template></div>`; };
+// Article body with an ad every ~5-6 lines (Adnan, 17 Dec 2026).
+// Paragraphs here are long (~250 chars = 7-8 mobile lines each), so
+// "every 2 paragraphs" gave an ad only every 14-16 lines. Instead split
+// into sentences and insert a slot after every ~170 chars of text
+// (~5-6 mobile lines), alternating native/banner. Slots stay in
+// <template> and load lazy after window load (see JS initAds);
+// empty slots collapse to 1px via .ad-slot CSS.
+const bodyWithAds = (paras=[]) => {
+  const segs=[];
+  for(const p of paras){
+    const parts=String(p).match(/[^।?!]+[।?!]+["'’”)]*\s*|[^।?!]+$/g)||[String(p)];
+    parts.forEach((s,i)=>segs.push({t:s.trim(),end:i===parts.length-1}));
+  }
+  let html='',buf='',chars=0,slot=0;
+  const flush=()=>{ if(buf){html+=`<p>${esc(buf)}</p>`;buf='';} };
+  segs.forEach((s,i)=>{
+    buf+=s.t+' '; chars+=s.t.length;
+    if(s.end) flush();
+    const remaining=segs.slice(i+1).reduce((n,x)=>n+x.t.length,0);
+    if(chars>=170 && remaining>=80){
+      flush();
+      html+=adSlot(slot%2===0?'native':'banner','in-body');
+      slot++; chars=0;
+    }
+  });
+  flush();
+  return html;
+};
 // photo panel: article image if present else designed gradient panel with category
 const hues={'বাংলাদেশ':['#0b6e4f','#083b2a'],'রাজনীতি':['#7a1020','#3d0810'],'আন্তর্জাতিক':['#144a7a','#0a2742'],'অর্থ-বাণিজ্য':['#8a5a00','#4a2f00'],'বিনোদন':['#6a1b7a','#380d42'],'খেলা':['#0d6e2e','#064018']};
 const thumb=(a,cls='',eager=false)=>{ if(a.image) return `<img class="ph ${cls}" src="${esc(a.image)}" alt="${esc(a.headline)}" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async">`;
@@ -230,7 +261,7 @@ function home(arts){
  // any category with items not covered above still shows via category pages; ensure all articles reachable
  return layout('Bangla News Update | বাংলা খবর — আজকের সর্বশেষ সংবাদ ও ব্রেকিং নিউজ','Bangla News Update — সারাদেশের সর্বশেষ বাংলা খবর, ব্রেকিং নিউজ, আজকের খবর, বাংলাদেশ ও বিশ্বের সংবাদ সবার আগে।',main,arts);}
 function articlePage(a,arts){
- let body='';a.body.forEach((p,i)=>{body+=`<p>${esc(p)}</p>`;if((i+1)%2===0&&i<a.body.length-1)body+=adSlot();});
+ const body=bodyWithAds(a.body);
  const related=arts.filter(x=>x.id!==a.id).slice(0,4);
  const main=`<a class="back" href="/">← হোমপেজে ফিরুন</a><div class="art-grid"><article class="art">
 <div class="cat">${esc(a.category)}</div><h1>${esc(a.headline)}</h1><p class="standfirst">${esc(a.summary)}</p>
