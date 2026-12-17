@@ -42,9 +42,10 @@ nav .in{max-width:1240px;margin:auto;padding:0 16px;display:flex;overflow-x:auto
 nav .in::-webkit-scrollbar{display:none}
 nav a{color:#fff;padding:10px 14px;font-weight:600;font-size:1rem;white-space:nowrap;border-bottom:3px solid transparent}
 nav a:hover,nav a.active{background:var(--red-dark);color:#fff;border-bottom-color:#fff}
-.ticker{display:flex;align-items:stretch;border-bottom:1px solid var(--line);overflow:hidden;background:#fff}
-.ticker .lab{background:var(--ink);color:#fff;font-weight:700;padding:7px 14px;white-space:nowrap}
-.ticker .track{display:flex;align-items:center;gap:34px;padding-left:20px;white-space:nowrap;animation:tick 46s linear infinite;font-weight:500}
+.ticker{display:flex;align-items:stretch;border-bottom:1px solid var(--line);overflow:hidden;background:#fff;position:relative}
+.ticker .lab{background:#16181d;color:#fff;font-weight:700;padding:7px 14px;white-space:nowrap;flex:0 0 auto;position:relative;z-index:2;display:flex;align-items:center}
+.ticker .view{flex:1 1 auto;min-width:0;overflow:hidden;display:flex;position:relative;z-index:1}
+.ticker .track{display:flex;align-items:center;gap:34px;padding-left:20px;white-space:nowrap;animation:tick 46s linear infinite;font-weight:500;flex:0 0 auto;will-change:transform}
 .ticker:hover .track{animation-play-state:paused}
 .ticker .track b{color:var(--red)}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -160,7 +161,7 @@ function layout(title,desc,main,arts,active='সর্বশেষ'){
 <div><div class="logo"><a href="/">Bangla News <span>Update</span></a></div><div class="tagline">বাংলা খবর, সবার আগে — সারাদেশের সর্বশেষ সংবাদ</div></div></div>
 <div class="mast-ad">${adSlot('topBanner')}</div></header>
 <nav><div class="in">${CATS.map(c=>`<a class="${c===active?'active':''}" href="/category/${encodeURIComponent(c)}">${c}</a>`).join('')}</div></nav>
-<div class="ticker"><span class="lab">সর্বশেষ</span><div class="track">${tick}${tick}</div></div>
+<div class="ticker"><span class="lab">সর্বশেষ</span><div class="view"><div class="track">${tick}${tick}</div></div></div>
 <main class="wrap">${main}</main>
 <footer><div class="wrap"><div class="logo">Bangla News <span>Update</span></div>
 <p style="max-width:640px;line-height:1.8">সারাদেশের সর্বশেষ বাংলা খবর, ব্রেকিং নিউজ ও আপডেট সবার আগে। বাংলাদেশ ও বিশ্বের খবর প্রতিদিন।</p>
