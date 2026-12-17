@@ -174,12 +174,12 @@ function hide(){if(p.style.display==='none')return;p.style.display='none';side=s
 p.querySelector('.x').onclick=hide;setTimeout(show,4000);})();
 var sx=document.querySelector('.sticky-ad .sx');if(sx)sx.onclick=function(){document.querySelector('.sticky-ad').style.display='none';};
 `;
-function layout(title,desc,main,arts,active='সর্বশেষ'){
+function layout(title,desc,main,arts,active='সর্বশেষ',og='/banner.jpg'){
  const today=new Date().toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const tick=arts.slice(0,6).map(a=>`<a href="/news/${esc(a.id)}/"><b>●</b> ${esc(a.headline)}</a>`).join('');
  return `<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="/banner.jpg">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(og)}">
 <link rel="icon" href="/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap" rel="stylesheet"></noscript><style>${CSS}</style></head><body>
 <div class="topbar"><div class="wrap"><span>${today}</span><span><span class="live-dot"></span>আজকের খবর</span></div></div>
@@ -232,7 +232,7 @@ ${thumb(a)}<div class="caption">${esc(a.headline)} — ছবি: সংগৃ�
 <div class="tags"><a href="/category/${encodeURIComponent(a.category)}/">${esc(a.category)}</a><a href="/">বাংলা খবর</a><a href="/">আজকের খবর</a><a href="/">ব্রেকিং নিউজ</a></div>
 <section class="sec"><div class="sec-head"><h2>সংশ্লিষ্ট খবর</h2></div><div class="cards" style="grid-template-columns:repeat(2,1fr)">${related.map(card).join('')}</div></section>
 </article><aside><div class="rail-sticky">${adSlot('inArticle')}${rail(arts)}${adSlot('inArticle')}</div></aside></div>`;
- return layout(`${a.headline} | Bangla News Update`,a.summary,main,arts,a.category);}
+ return layout(`${a.headline} | Bangla News Update`,a.summary,main,arts,a.category,a.image||'/banner.jpg');}
 function categoryPage(cat,arts){
  const items=cat==='সর্বশেষ'?arts:arts.filter(a=>a.category===cat);
  const main=`<section class="sec"><div class="sec-head"><h2>${esc(cat)}</h2></div>
@@ -241,6 +241,8 @@ ${items.length?`<div class="cards">${items.map(card).join('')}</div>`:'<p>এই
 const server=http.createServer((req,res)=>{nativeUsed=false;
  const url=new URL(req.url,'http://x');const arts=articles();
  const send=(html,code=200)=>{res.writeHead(code,{'Content-Type':'text/html; charset=utf-8'});res.end(html);};
+ if(url.pathname.startsWith('/images/')){const f=path.join(__dirname,'public',url.pathname.slice(1));
+  if(fs.existsSync(f)&&f.startsWith(path.join(__dirname,'public','images'))){res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'public,max-age=86400'});return res.end(fs.readFileSync(f));}res.writeHead(404);return res.end('not found');}
  if(url.pathname==='/logo.png'||url.pathname==='/banner.png'||url.pathname==='/banner.jpg'){const f=path.join(__dirname,'public',url.pathname.slice(1));
   if(fs.existsSync(f)){res.writeHead(200,{'Content-Type':url.pathname.endsWith('.jpg')?'image/jpeg':'image/png','Cache-Control':'public,max-age=86400'});return res.end(fs.readFileSync(f));}}
  if(url.pathname==='/robots.txt'){res.writeHead(200,{'Content-Type':'text/plain'});return res.end('User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n');}
