@@ -98,18 +98,18 @@ footer .logo{color:#fff;font-size:1.7rem}
 footer nav2{display:block}
 footer .fnav{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}
 footer .fnav a{color:#ddd;font-weight:600}
-#popup{touch-action:pan-y;position:fixed;bottom:96px;width:min(280px,64vw);aspect-ratio:16/9;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.4);z-index:999;display:none;overflow:hidden;background:linear-gradient(135deg,#d92323,#7a0d12);color:#fff}
+#popup{touch-action:pan-y;position:fixed;bottom:96px;width:min(300px,78vw);height:min(250px,65vw);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.4);z-index:999;display:none;overflow:hidden;background:linear-gradient(135deg,#d92323,#7a0d12);color:#fff}
 #popup .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:15px;cursor:pointer;z-index:10}
 #popup .promo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:14px}
 #popup .promo b{font-family:'Noto Serif Bengali',serif;font-size:1.25rem}
 #popup .promo span{font-size:.85rem;opacity:.92}
 #popup .ad-slot{position:absolute;inset:0;margin:0;min-height:0;height:auto;touch-action:pan-y;pointer-events:none}
 #popup .ad-slot.filled{margin:0;background:transparent;pointer-events:auto;display:flex;align-items:center;justify-content:center}
-#popup .ad-slot iframe{max-width:100%}
+#popup .ad-slot iframe{width:100%;height:100%;border:0}
 @media(max-width:1020px){.hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.rail-col{grid-column:1/-1}.cards,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.art-grid{grid-template-columns:1fr}.rail-sticky{position:static}}
 @media(max-width:640px){.masthead{flex-direction:column;align-items:flex-start;gap:10px}.logo{font-size:1.55rem}.logo-row img{height:48px;width:48px}.hero{grid-template-columns:1fr}.lead h1{font-size:1.55rem}.art h1{font-size:1.6rem}
 .cards{grid-template-columns:1fr}.card{display:flex;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}.card .ph{width:128px;height:86px;aspect-ratio:auto;flex:none}.card p{display:none}.card .ph-logo{font-size:1.2rem}
-.vids{grid-template-columns:repeat(2,minmax(0,1fr))}#popup{width:min(240px,54vw);aspect-ratio:16/9;bottom:20px}.mast-ad{width:100%}.masthead{width:100%}#popup .x{width:28px;height:28px}nav a{font-size:.92rem;padding:9px 11px}}
+.vids{grid-template-columns:repeat(2,minmax(0,1fr))}#popup{width:min(300px,78vw);height:min(250px,65vw);bottom:20px}.mast-ad{width:100%}.masthead{width:100%}#popup .x{width:28px;height:28px}nav a{font-size:.92rem;padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){.ticker .track,.live-dot{animation:none}}
 </style></head><body>
 <div class="topbar"><div class="wrap"><span>বৃহস্পতিবার, ১৭ ডিসেম্বর, ২০২৬</span><span><span class="live-dot"></span>আজকের খবর</span></div></div>
@@ -152,7 +152,7 @@ footer .fnav a{color:#ddd;font-weight:600}
 <div>© ২০২৬ Bangla News Update · সম্পাদক: আদনান হাসান</div></div></footer>
 <div id="popup"><button class="x" aria-label="বন্ধ করুন">✕</button>
 <a class="promo" href="https://launchtrackerbd.com"><b>🚢 Launch Tracker BD</b><span>লঞ্চের লাইভ অবস্থান দেখুন</span></a>
-<div class="ad-slot " data-ad-slot="popup"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script>atOptions={'key':'af3571e4f111c5bc1d9e1691e670ecb9','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync="false" src="https://bauval.org/22/af3571e4f111c5bc1d9e1691e670ecb9"></script></template></div></div>
+<div class="ad-slot " data-ad-slot="popup"><span class="ad-tag">বিজ্ঞাপন</span><template class="ad-tpl"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e631d807c2e4256f81a3611184c3353e"></script><div id="container-e631d807c2e4256f81a3611184c3353e"></div></template></div></div>
 <script>
 // Ads/popup start ONLY after window load, so ad scripts can never
 // delay or block the load event, scrolling, or first paint. (17 Dec fix:
@@ -196,6 +196,7 @@ function initAds(){var slots=[].slice.call(document.querySelectorAll('.ad-slot')
  else slots.forEach(function(s){if(!s.closest('#popup'))queueAd(s);});
 }
 afterLoad(initAds,800);
+afterLoad(function(){var t=document.querySelector('template.social-tpl');if(t){var d=document.createElement('div');d.innerHTML=t.innerHTML;document.body.appendChild(d);[].slice.call(d.querySelectorAll('script')).forEach(function(o){var sc=document.createElement('script');for(var j=0;j<o.attributes.length;j++)sc.setAttribute(o.attributes[j].name,o.attributes[j].value);sc.textContent=o.textContent;o.replaceWith(sc);});}},3000);
 // tabs
 document.querySelectorAll('.tabs').forEach(function(t){t.querySelectorAll('button').forEach(function(b){b.onclick=function(){
  t.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
