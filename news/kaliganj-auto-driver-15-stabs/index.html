@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src 'self' https: data: blob:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src 'self' https: data: blob:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self' https:; upgrade-insecure-requests"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>‘১৫ বার ছুরিকাঘাতে অটোচালককে হত্যা’ — অটোরিকশা ছিনতাই করে পালাল দুর্বৃত্তরা | Bangla News Update</title><meta name="description" content="গাজীপুরের কালীগঞ্জে বাঁধন শেখ নামে এক অটোরিকশাচালককে হত্যা করে তাঁর অটোরিকশা ছিনতাই করেছে দুর্বৃত্তরা। শরীরে অন্তত ১৫টি ছুরিকাঘাতের চিহ্ন পেয়েছে পুলিশ।"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#d92323">
 <link rel="canonical" href="https://banglanewsupdate.com/news/kaliganj-auto-driver-15-stabs/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Bangla News Update"><meta property="og:locale" content="bn_BD"><meta property="og:url" content="https://banglanewsupdate.com/news/kaliganj-auto-driver-15-stabs/">
@@ -319,12 +319,18 @@ afterLoad(initAds,500);
  var t=document.querySelector('template.social-tpl');if(!t)return;
  var holder=document.createElement('div');holder.innerHTML=t.innerHTML;t.remove();
  [].slice.call(holder.querySelectorAll('script')).forEach(function(o){
-  // Top-level gift script: https src only — never data:/javascript:/http:
-  // (audit 20 Dec 2026; Adsterra code is https://bauval.org/...).
-  var src=o.getAttribute('src');if(src&&!/^https:///i.test(src))return;
-  var sc=document.createElement('script');sc.referrerPolicy='strict-origin-when-cross-origin';
-  for(var j=0;j<o.attributes.length;j++)sc.setAttribute(o.attributes[j].name,o.attributes[j].value);
-  sc.async=true;sc.textContent=o.textContent;document.body.appendChild(sc);});})();
+  // Top-level gift script (deep re-audit 20 Dec 2026): ONLY an external
+  // https://bauval.org/ script may run in the page origin. Inline
+  // socialBar code, other hosts, and event-handler attributes copied
+  // from ads.json are all refused — a poisoned ads.json must not get
+  // arbitrary top-level script execution.
+  var src=o.getAttribute('src');
+  if(!src||!/^https://bauval.org//i.test(src))return;
+  var sc=document.createElement('script');
+  sc.src=src;sc.async=true;
+  if(o.hasAttribute('data-cfasync'))sc.setAttribute('data-cfasync',o.getAttribute('data-cfasync'));
+  sc.referrerPolicy='strict-origin-when-cross-origin';
+  document.body.appendChild(sc);});})();
 // tabs
 document.querySelectorAll('.tabs').forEach(function(t){t.querySelectorAll('button').forEach(function(b){b.onclick=function(){
  t.querySelectorAll('button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');

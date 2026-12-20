@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src 'self' https: data: blob:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src 'self' https: data: blob:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self' https:; upgrade-insecure-requests"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>‘১১ জানুয়ারির মধ্যে তদন্ত প্রতিবেদন দিতে হবে’ — শাহবাগে হাদির বিচার দাবিতে শহীদি সমাবেশ | Bangla News Update</title><meta name="description" content="শরিফ ওসমান বিন হাদির প্রথম মৃত্যুবার্ষিকীতে শাহবাগে শহীদি সমাবেশ থেকে আগামী ১১ জানুয়ারির মধ্যে হত্যা মামলার তদন্ত প্রতিবেদন জমা দেওয়ার দাবি জানানো হয়েছে। এক বছর ধরে বিচারের অপেক্ষায় থাকার ক্ষোভ উঠে এসেছে বক্তাদের কণ্ঠে।"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#d92323">
 <link rel="canonical" href="https://banglanewsupdate.com/news/shahbagh-hadi-jan11-deadline/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Bangla News Update"><meta property="og:locale" content="bn_BD"><meta property="og:url" content="https://banglanewsupdate.com/news/shahbagh-hadi-jan11-deadline/">
@@ -319,12 +319,18 @@ afterLoad(initAds,500);
  var t=document.querySelector('template.social-tpl');if(!t)return;
  var holder=document.createElement('div');holder.innerHTML=t.innerHTML;t.remove();
  [].slice.call(holder.querySelectorAll('script')).forEach(function(o){
-  // Top-level gift script: https src only — never data:/javascript:/http:
-  // (audit 20 Dec 2026; Adsterra code is https://bauval.org/...).
-  var src=o.getAttribute('src');if(src&&!/^https:///i.test(src))return;
-  var sc=document.createElement('script');sc.referrerPolicy='strict-origin-when-cross-origin';
-  for(var j=0;j<o.attributes.length;j++)sc.setAttribute(o.attributes[j].name,o.attributes[j].value);
-  sc.async=true;sc.textContent=o.textContent;document.body.appendChild(sc);});})();
+  // Top-level gift script (deep re-audit 20 Dec 2026): ONLY an external
+  // https://bauval.org/ script may run in the page origin. Inline
+  // socialBar code, other hosts, and event-handler attributes copied
+  // from ads.json are all refused — a poisoned ads.json must not get
+  // arbitrary top-level script execution.
+  var src=o.getAttribute('src');
+  if(!src||!/^https://bauval.org//i.test(src))return;
+  var sc=document.createElement('script');
+  sc.src=src;sc.async=true;
+  if(o.hasAttribute('data-cfasync'))sc.setAttribute('data-cfasync',o.getAttribute('data-cfasync'));
+  sc.referrerPolicy='strict-origin-when-cross-origin';
+  document.body.appendChild(sc);});})();
 // tabs
 document.querySelectorAll('.tabs').forEach(function(t){t.querySelectorAll('button').forEach(function(b){b.onclick=function(){
  t.querySelectorAll('button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');
