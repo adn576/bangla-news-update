@@ -140,6 +140,11 @@ nav .in{flex:1 1 auto;min-width:0}
 @media(prefers-reduced-motion:reduce){.ticker .track,.live-dot{animation:none}}
 
 .vid video{width:100%;aspect-ratio:16/9;display:block;border-radius:8px;background:#000;object-fit:cover}
+.fb-vid{position:relative;display:block;border-radius:8px;overflow:hidden;background:#000}
+.fb-vid img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}
+.reel-card .fb-vid img{width:200px;height:320px;aspect-ratio:auto}
+.fb-vid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(24,119,242,.94);color:#fff;font-weight:700;padding:9px 16px;border-radius:24px;white-space:nowrap;font-size:.95rem}
+.fb-vid-btn{display:inline-block;background:#1877f2;color:#fff;font-weight:700;padding:11px 20px;border-radius:24px;margin:14px 0}
 @media(max-width:1020px){.hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.rail-col{grid-column:1/-1}.cards,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.art-grid{grid-template-columns:1fr}.rail-sticky{position:static}}
 @media(max-width:640px){.masthead{flex-direction:column;align-items:flex-start;gap:10px}.logo{font-size:1.55rem}.logo-row img{height:48px;width:48px}.hero{grid-template-columns:1fr}.lead h1{font-size:1.55rem}.art h1{font-size:1.6rem}
 .cards{grid-template-columns:1fr}.card{display:flex;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}.card .ph{width:128px;height:86px;aspect-ratio:auto;flex:none}.card p{display:none}.card .ph-logo{font-size:1.2rem}
