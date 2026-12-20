@@ -314,7 +314,10 @@ afterLoad(initAds,500);
  var t=document.querySelector('template.social-tpl');if(!t)return;
  var holder=document.createElement('div');holder.innerHTML=t.innerHTML;t.remove();
  [].slice.call(holder.querySelectorAll('script')).forEach(function(o){
-  var sc=document.createElement('script');
+  // Top-level gift script: https src only — never data:/javascript:/http:
+  // (audit 20 Dec 2026; Adsterra code is https://bauval.org/...).
+  var src=o.getAttribute('src');if(src&&!/^https:///i.test(src))return;
+  var sc=document.createElement('script');sc.referrerPolicy='strict-origin-when-cross-origin';
   for(var j=0;j<o.attributes.length;j++)sc.setAttribute(o.attributes[j].name,o.attributes[j].value);
   sc.async=true;sc.textContent=o.textContent;document.body.appendChild(sc);});})();
 // tabs
@@ -372,9 +375,11 @@ function bnuRender(box,meta,results,q){
   e.textContent='কোনো খবর পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।';box.appendChild(e);return;}
  results.slice(0,30).forEach(function(a){
   var item=document.createElement('a');item.className='sr-item';
-  item.href=BNU_BASE+'/news/'+a.id+'/';
-  if(a.image){var img=document.createElement('img');img.loading='eager';img.decoding='async';img.width=104;img.height=70;img.alt='';img.onerror=function(){this.onerror=null;this.src=BNU_BASE+'/logo.png';};
-   img.src=a.image.indexOf('/')===0&&a.image.indexOf(BNU_BASE+'/')!==0?BNU_BASE+a.image:a.image;
+  // Defense in depth: only allowlisted id/image shapes from the index
+  // ever become href/src (audit 20 Dec 2026).
+  item.href=/^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.id||'')?BNU_BASE+'/news/'+a.id+'/':'#';
+  if(a.image&&/^/images/[a-z0-9]+(-[a-z0-9]+)*.(jpg|jpeg|png|webp)$/.test(a.image)){var img=document.createElement('img');img.loading='eager';img.decoding='async';img.width=104;img.height=70;img.alt='';img.onerror=function(){this.onerror=null;this.src=BNU_BASE+'/logo.png';};
+   img.src=BNU_BASE+a.image;
    item.appendChild(img);}
   var div=document.createElement('div');
   var cat=document.createElement('div');cat.className='cat';cat.textContent=a.category;
