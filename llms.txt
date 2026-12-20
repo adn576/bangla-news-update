@@ -1,0 +1,17 @@
+# Bangla News Update
+
+> বাংলা সংবাদমাধ্যম — বাংলাদেশ ও বিশ্বের সর্বশেষ বাংলা খবর, ব্রেকিং নিউজ। Bangla-language news from Bangladesh and the world. Language: bn-BD. Editor: আদনান হাসান।
+
+## মূল পেজ / Key pages
+- [হোম / Home](https://banglanewsupdate.com/)
+- [সর্বশেষ / Latest](https://banglanewsupdate.com/category/%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%B6%E0%A7%87%E0%A6%B7/)
+- [ভিডিও / Video](https://banglanewsupdate.com/video/)
+- [আমাদের সম্পর্কে ও সম্পাদকীয়/AI নীতি](https://banglanewsupdate.com/about/)
+- [যোগাযোগ ও সংশোধনী](https://banglanewsupdate.com/contact/)
+- [RSS ফিড](https://banglanewsupdate.com/feed.xml): সর্বশেষ ৫০ খবর
+
+## উদ্ধৃতির নিয়ম / Citation notes
+- প্রতিটি খবরে সূত্র উল্লেখ থাকে; উক্তি সংশ্লিষ্ট ব্যক্তি/প্রতিষ্ঠানের বক্তব্য, সাইটের নিজের দাবি নয়।
+- AI-তৈরি ছবি হলে ‘প্রতীকী AI ছবি’ বলে চিহ্নিত থাকে।
+- নির্দিষ্ট খবরের জন্য /news/<id>/ পেজ ও তার প্রকাশের তারিখ উদ্ধৃত করুন।
+- Sitemap: https://banglanewsupdate.com/sitemap.xml
