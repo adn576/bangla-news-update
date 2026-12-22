@@ -86,6 +86,12 @@ nav a:hover,nav a.active{background:var(--red-dark);color:#fff;border-bottom-col
 .ad-slot.in-body{clear:both}
 .ad-slot.ad-wide{width:min(728px,100%);min-height:104px;margin:16px auto;overflow:hidden}
 .ad-slot.ad-wide iframe{flex:0 0 auto}
+#popup{touch-action:pan-y;position:fixed;bottom:96px;width:min(300px,78vw);height:min(250px,65vw);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.4);z-index:999;display:block;overflow:hidden;background:#fff;color:#fff;transform:translateY(170%);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
+#popup.show{transform:none;opacity:1;pointer-events:auto}
+#popup .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:15px;cursor:pointer;z-index:10}
+#popup .ad-slot{position:absolute;inset:0;margin:0;min-height:0;height:auto;touch-action:pan-y;background:#fff}
+#popup .ad-slot.filled{margin:0;background:#fff;display:flex;align-items:center;justify-content:center}
+#popup .ad-slot iframe{width:100%;height:100%;border:0}
 .art-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:34px;padding:24px 0}
 .art h1{font-family:'Noto Serif Bengali',serif;font-size:2.15rem;font-weight:800;line-height:1.35;margin:8px 0}
 .standfirst{font-size:1.12rem;line-height:1.75;color:#333;font-weight:500}
@@ -144,7 +150,7 @@ nav .in{flex:1 1 auto;min-width:0}
 @media(max-width:1020px){.hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.rail-col{grid-column:1/-1}.cards,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.art-grid{grid-template-columns:1fr}.rail-sticky{position:static}}
 @media(max-width:640px){.masthead{flex-direction:column;align-items:flex-start;gap:10px}.logo{font-size:1.55rem}.logo-row img{height:48px;width:48px}.hero{grid-template-columns:1fr}.lead h1{font-size:1.55rem}.art h1{font-size:1.6rem}
 .cards{grid-template-columns:1fr}.card{display:flex;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}.card .ph{width:128px;height:72px;aspect-ratio:auto;flex:none}.card p{display:none}.card .ph-logo{font-size:1.2rem}
-.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.mast-ad{width:100%}.masthead{width:100%}.ad-slot.ad-wide{min-height:64px}nav a{font-size:.92rem;padding:9px 11px}}
+.vids{grid-template-columns:repeat(2,minmax(0,1fr))}#popup{width:min(300px,78vw);height:min(250px,65vw);bottom:20px}.mast-ad{width:100%}.masthead{width:100%}#popup .x{width:28px;height:28px}.ad-slot.ad-wide{min-height:64px}nav a{font-size:.92rem;padding:9px 11px}}
 :focus-visible{outline:3px solid #111;outline-offset:2px}
 .skip{position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:10px 16px;z-index:1000}.skip:focus{left:8px;top:8px;color:#fff}
 @media(prefers-reduced-motion:reduce){.ticker .track,.live-dot{animation:none}}
@@ -214,6 +220,8 @@ footer .flinks a:hover{color:#fff}
 <div><h3>Bangla News Update</h3><div class="flinks"><a href="/about/">আমাদের সম্পর্কে</a><a href="/privacy/">গোপনীয়তা নীতি</a><a href="/terms/">শর্তাবলি</a><a href="/cookie-policy/">কুকি নীতি</a><a href="/contact/">যোগাযোগ</a><a href="/advertise/">বিজ্ঞাপন দিন</a><a href="/feed.xml">RSS ফিড</a><a href="/search/">খবর খুঁজুন</a><a href="/remittance-rate/">আজকের রেমিট্যান্স রেট</a><a href="https://www.facebook.com/bnu.banglanewsupdate" target="_blank" rel="noopener noreferrer">ফেসবুক পেজ</a></div></div></div>
 <div style="margin-top:26px">© ২০২৬ Bangla News Update · সম্পাদক: আদনান হাসান</div></div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="popup" role="dialog" aria-label="বিজ্ঞাপন"><button class="x" aria-label="বন্ধ করুন">✕</button><div class="ad-slot  " data-ad-slot="popup" data-ad-code="popup"><span class="ad-tag">বিজ্ঞাপন</span></div></div>
+<template class="social-tpl"><script data-cfasync="false" src="https://bauval.org/14/4c1eaf5afbaff7783826416e17509d27"></script></template>
 <script>
 // Ads start ONLY after window load, so ad scripts can never
 // delay or block the load event, scrolling, or first paint. (17 Dec fix:
@@ -237,8 +245,8 @@ document.addEventListener('visibilitychange',function(){
 var adQueue=[],adBusy=false;
 function pumpAds(){if(adBusy||!adQueue.length)return;adBusy=true;var slot=adQueue.shift();
  var codeKey=slot.dataset.adCode||'';
- if(!/^(topBanner|inArticle|inArticleRepeat)$/.test(codeKey)){adBusy=false;return pumpAds();}
- var large=slot.classList.contains('ad-large');
+ if(!/^(topBanner|inArticle|inArticleRepeat|popup)$/.test(codeKey)){adBusy=false;return pumpAds();}
+ var large=slot.classList.contains('ad-large')||!!slot.closest('#popup');
  var top=slot.classList.contains('ad-wide');
  var aw=top?728:(large?300:320),ah=top?90:(large?250:50);
  var f=document.createElement('iframe');f.className='ad-frame';f.title='বিজ্ঞাপন';
@@ -251,8 +259,8 @@ function pumpAds(){if(adBusy||!adQueue.length)return;adBusy=true;var slot=adQueu
  // document per slot (own container/atOptions, no duplicate-id clash).
  // Sandbox keeps auto top-redirect blocked (top navigation only on a
  // real user click); allow-same-origin is required for the domain check
- // and fill inspection. No top-level ad script runs in this origin
- // any more (Social Bar removed 22 Dec 2026, Somoy model).
+ // and fill inspection — the Social Bar script already runs top-level
+ // in this origin, so this adds no new trust in Adsterra.
  f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
  f.setAttribute('scrolling','no');f.width=aw;f.height=ah;
  f.style.width=aw+'px';f.style.height=ah+'px';f.style.maxWidth='none';
@@ -299,14 +307,56 @@ function initAds(){var slots=[].slice.call(document.querySelectorAll('.ad-slot')
  // visible full-size so Adsterra viewability/fill is not harmed.
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
    if(e.isIntersecting){io.unobserve(e.target);queueAd(e.target);}});},{rootMargin:'600px 0px'});
-  slots.forEach(function(s){io.observe(s);});}
- else slots.forEach(queueAd);
+  slots.forEach(function(s){if(!s.closest('#popup'))io.observe(s);});}
+ else slots.forEach(function(s){if(!s.closest('#popup'))queueAd(s);});
+ // popup ad loads first, ahead of the show timer
+ var pp=document.querySelector('#popup .ad-slot');if(pp)queueAd(pp);
 }
 afterLoad(initAds,500);
+// Gift / Social Bar: append the script directly to <body> after load.
+// (InnerHTML template cloning could leave it inert; Adnan wants the gift
+// popup kept — 17 Dec, restored 22 Dec night.) Adsterra may still
+// frequency-cap how often the gift actually appears for a visitor.
+(function(){if(window.__bnuSocial)return;window.__bnuSocial=1; // gift immediate on entry (Adnan 17 Dec 19:23)
+ var t=document.querySelector('template.social-tpl');if(!t)return;
+ var holder=document.createElement('div');holder.innerHTML=t.innerHTML;t.remove();
+ [].slice.call(holder.querySelectorAll('script')).forEach(function(o){
+  // Top-level gift script (deep re-audit 20 Dec 2026): ONLY an external
+  // https://bauval.org/ script may run in the page origin. Inline
+  // socialBar code, other hosts, and event-handler attributes copied
+  // from ads.json are all refused — a poisoned ads.json must not get
+  // arbitrary top-level script execution.
+  var src=o.getAttribute('src');
+  if(!src||!/^https:\/\/bauval\.org\//i.test(src))return;
+  var sc=document.createElement('script');
+  sc.src=src;sc.async=true;
+  if(o.hasAttribute('data-cfasync'))sc.setAttribute('data-cfasync',o.getAttribute('data-cfasync'));
+  sc.referrerPolicy='strict-origin-when-cross-origin';
+  document.body.appendChild(sc);});})();
 // tabs
 document.querySelectorAll('.tabs').forEach(function(t){t.querySelectorAll('button').forEach(function(b){b.onclick=function(){
  t.querySelectorAll('button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');
  var box=t.parentElement;box.querySelectorAll('ol').forEach(o=>o.style.display=o.dataset.tab===b.dataset.tab?'block':'none');};});});
+// popup loads immediate on entry (Adnan 17 Dec 19:23); popup shows only when filled
+// (standing rule: side popup only when a big ad fills,
+// never an empty box — 20 Dec check found the empty white box showing
+// repeatedly in no-fill conditions). The box stays rendered full-size
+// off-screen (transform, not display:none, so the ad can still load
+// and be fill-detected) and slides in only on confirmed fill; stays
+// 12s, 10s gap, alternate sides, instant X, no bars, no house card.
+// If no fill in 20s, retry after 10s without ever showing empty.
+(function(){var side='right';try{side=localStorage.getItem('bnu-side')==='left'?'right':'left';localStorage.setItem('bnu-side',side);}catch(e){}
+var p=document.getElementById('popup');if(!p)return;var timer=null;
+function show(){var slot=p.querySelector('.ad-slot');queueAd(slot);
+ p.style.left=side==='left'?'14px':'auto';p.style.right=side==='right'?'14px':'auto';
+ clearTimeout(timer);
+ var n=0;(function watch(){
+  if(slot.classList.contains('filled')||slotFilled(slot)){slot.classList.add('filled');p.classList.add('show');timer=setTimeout(hide,12000);return;}
+  if(++n<20){timer=setTimeout(watch,1000);return;}
+  side=side==='left'?'right':'left';timer=setTimeout(show,10000);})();}
+function hide(){p.classList.remove('show');side=side==='left'?'right':'left';clearTimeout(timer);timer=setTimeout(show,10000);}
+p.querySelector('.x').onclick=hide;show();})();
+
 // --- Search (Adnan 17 Dec: Somoy-style search bar) ---
 // Lazy: index fetched only when search first opened/used, so page load
 // and ads are never delayed. Searches headline/summary/category/body.
